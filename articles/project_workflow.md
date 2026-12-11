@@ -129,7 +129,7 @@ sessionInfo()
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] gtable_0.3.6            xfun_0.63               bslib_0.12.0           
-#>  [4] htmlwidgets_1.6.4       tzdb_0.5.0              vctrs_0.7.3            
+#>  [4] htmlwidgets_1.6.4       tzdb_0.5.0              vctrs_0.7.4            
 #>  [7] tools_4.6.2             generics_0.1.4          pkgconfig_2.0.3        
 #> [10] data.table_1.18.6.1     RColorBrewer_1.1-3      S7_1.0.1               
 #> [13] desc_1.4.3              uuid_1.2-2              lifecycle_1.0.5        
@@ -146,9 +146,9 @@ sessionInfo()
 #> [46] scales_1.4.0            promises_1.5.0          timechange_0.4.0       
 #> [49] rmarkdown_2.32          officer_0.7.9           otel_0.3.0             
 #> [52] askpass_1.2.1           ragg_1.6.0              hms_1.1.4              
-#> [55] shiny_1.15.0            evaluate_1.0.5          knitr_1.52             
+#> [55] shiny_1.16.0            evaluate_1.0.5          knitr_1.52             
 #> [58] rlang_1.3.0             Rcpp_1.1.2              xtable_1.8-8           
 #> [61] glue_1.8.1              xml2_1.6.0              rstudioapi_0.19.0      
-#> [64] jsonlite_2.0.0          R6_2.6.1                systemfonts_1.3.5      
+#> [64] jsonlite_2.0.0          R6_2.6.1                systemfonts_1.3.6      
 #> [67] fs_2.1.0                shinyFiles_0.9.4
 ```

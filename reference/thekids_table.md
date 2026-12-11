@@ -12,8 +12,8 @@ thekids_table(
   x,
   fontsize = 10,
   fontsize_header = 11,
-  line_spacing = 1.5,
-  padding = 2.5,
+  line_spacing = 1,
+  padding = c(2, 10),
   colour = "midnightblue",
   highlight = NULL,
   highlight_colour = NULL,
@@ -21,6 +21,11 @@ thekids_table(
   font_family = "Barlow",
   fallback_font_family = "sans",
   date_fix = TRUE,
+  padding_top = NULL,
+  padding_right = NULL,
+  padding_bottom = NULL,
+  padding_left = NULL,
+  padding_header = 5,
   ...
 )
 ```
@@ -33,22 +38,29 @@ thekids_table(
 
 - fontsize:
 
-  the font size for text in the body of the table, defaults to 8 (passed
-  through to set_flextable_defaults).
+  the font size for text in the body of the table, defaults to 10
+  (passed through to set_flextable_defaults).
 
 - fontsize_header:
 
-  the font size for text in the header of the table, defaults to 10.
+  the font size for text in the header of the table, defaults to 11.
 
 - line_spacing:
 
-  line spacing for the table, defaults to 1.5 (passed through to
-  set_flextable_defaults).
+  line spacing for the table, defaults to 1 (passed through to
+  set_flextable_defaults). Values above 1 add space below each line of
+  text (as in Word), so use `padding` for space around the text in a
+  cell.
 
 - padding:
 
-  padding around all four sides of the text within the cell, defaults to
-  2.5 (passed through to set_flextable_defaults).
+  cell padding in points, defaults to `c(2, 10)`: 2 above and below the
+  text in body rows, and 10 on the left and right. A single value
+  applies to all four sides. As in CSS, 2 to 4 values can be given:
+  `c(vertical, horizontal)`, `c(top, horizontal, bottom)` or
+  `c(top, right, bottom, left)`. Left and right padding also apply to
+  the header, so header text lines up with its column; the header's top
+  and bottom padding are set by `padding_header`.
 
 - colour:
 
@@ -89,6 +101,20 @@ thekids_table(
 
   re-wraps date objects to strictly occupy one line, instead of
   splitting (defaults to `TRUE`).
+
+- padding_top, padding_right, padding_bottom, padding_left:
+
+  padding for one side, overriding that side of `padding` (including the
+  default). Cannot be combined with a multi-value `padding` that you
+  supply yourself. Top and bottom apply to body and footer rows (see
+  `padding_header` for the header). Left padding is added to any
+  indentation already in the input (e.g. gtsummary level rows).
+  `padding.left` etc. are also accepted.
+
+- padding_header:
+
+  top and bottom padding of the header rows, defaults to 5. One value
+  for both, or `c(top, bottom)`. `padding.header` is also accepted.
 
 - ...:
 

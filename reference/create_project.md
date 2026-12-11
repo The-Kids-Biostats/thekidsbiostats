@@ -14,6 +14,7 @@ create_project(
   ext_name = "html",
   create_report = FALSE,
   create_rproj = TRUE,
+  init_git = FALSE,
   open_project = TRUE,
   ...
 )
@@ -46,6 +47,11 @@ create_project(
 - create_rproj:
 
   Whether to include a .Rproj file.
+
+- init_git:
+
+  Whether to run `git init` in the project folder and write a
+  `.gitignore` suited to the current IDE.
 
 - open_project:
 

@@ -116,6 +116,8 @@ mod_bwt$mod_desc %>%
                 padding.left = 10, padding.right = 10)
 #> Warning in check_font_family(font_family = font_family, fallback_family =
 #> fallback_font_family): Font 'Barlow' not found; falling back to 'sans'.
+#> Warning in check_font_family(font_family = font_family, fallback_family =
+#> fallback_font_family): Font 'Barlow' not found; falling back to 'sans'.
 ```
 
 [TABLE]
@@ -167,6 +169,8 @@ mod_bwt$mod_output %>%
                 padding.left = 10, padding.right = 10)
 #> Warning in check_font_family(font_family = font_family, fallback_family =
 #> fallback_font_family): Font 'Barlow' not found; falling back to 'sans'.
+#> Warning in check_font_family(font_family = font_family, fallback_family =
+#> fallback_font_family): Font 'Barlow' not found; falling back to 'sans'.
 ```
 
 | Characteristic                         | Beta                       | p-value |
@@ -208,7 +212,7 @@ mod_bwt$model %>%
 
 [TABLE]
 
-Predicted values of bwt {#tinytable_71wvg6965s8hblog3dng .table
+Predicted values of bwt {#tinytable_ys5i2tjw0lo14xyljo4r .table
 .tinytable style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
