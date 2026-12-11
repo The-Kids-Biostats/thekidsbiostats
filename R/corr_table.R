@@ -95,6 +95,9 @@ corr_table <- function(
     stop("x and y must be of the same length.")
   }
 
+
+  n_complete <- sum(stats::complete.cases(x_vec, y_vec))
+
   # 2) Run correlation test
   ct   <- run_cor_test(x_vec = x_vec,
                        y_vec = y_vec,
@@ -145,6 +148,10 @@ corr_table <- function(
                                 ~gtsummary::style_pvalue(.)))
 
 
+  res_clean <- res_clean |>
+    dplyr::mutate(N = n_complete, .before = 1)
+
+
   # 6) Make table
   tbl <- res_clean
 
@@ -164,14 +171,24 @@ corr_table <- function(
                             gtsummary::style_pvalue(ct$p.value))
 
     # Create plot
-    p <- ggplot2::ggplot(,
-                         ggplot2::aes(x = x,
-                                      y = y)) +
+    # Create plotting dataset
+    plot_data <- data.frame(
+      x = x_vec,
+      y = y_vec
+    )
+
+    # Create plot
+    p <- ggplot2::ggplot(
+      plot_data,
+      ggplot2::aes(x = x, y = y)
+    ) +
       ggplot2::geom_point(alpha = point_alpha) +
-      ggplot2::labs(title = plot_title,
-                    subtitle = subtitle_txt,
-                    x = x_name,
-                    y = y_name)
+      ggplot2::labs(
+        title = plot_title,
+        subtitle = subtitle_txt,
+        x = x_name,
+        y = y_name
+      )
 
     if (add_smooth) {
       p <- p +

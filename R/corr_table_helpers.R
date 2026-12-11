@@ -23,14 +23,14 @@ run_cor_test <- function(x_vec,
                          formula = NULL,
                          ...) {
   if (!is.null(formula)) {
-    cor.test(formula,
+    stats::cor.test(formula,
              data = data,
              method = method,
              conf.level = conf.level,
              alternative = alternative,
              ...)
   } else {
-    cor.test(x_vec,
+    stats::cor.test(x_vec,
              y_vec,
              method = method,
              conf.level = conf.level,
