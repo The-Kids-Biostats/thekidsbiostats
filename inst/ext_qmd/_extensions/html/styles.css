@@ -137,3 +137,20 @@ body {
   padding: 1em;
   margin-top: 1em;
 }
+
+/* Tabset tabs. The colour comes from tabset-colour in the YAML. The Lua
+   filter (tabset-style.lua) sets --tabset-colour on :root, and midnightblue
+   is the fallback. */
+
+/* Idle tabs: full-colour outline, with a thicker underline */
+.panel-tabset .nav-tabs .nav-item .nav-link {
+  border: 2px solid var(--tabset-colour, #1F3B73);
+  border-bottom-width: 3px;
+}
+
+/* Selected tab: filled with the tabset colour, bold white text */
+.panel-tabset .nav-tabs .nav-item .nav-link.active {
+  background-color: var(--tabset-colour, #1F3B73);
+  color: #ffffff;
+  font-weight: bold;
+}

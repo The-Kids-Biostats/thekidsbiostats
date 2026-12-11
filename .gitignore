@@ -10,3 +10,5 @@ testing/
 docs
 .positai
 .posit/assistant
+
+/.luarc.json

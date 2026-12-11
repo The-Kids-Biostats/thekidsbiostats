@@ -32,6 +32,9 @@ execute:
   message: false
   error: false
 callout-icon: false
+filters:
+  - _extensions/html/tabset-style.lua
+tabset-colour: midnightblue
 ---
 
 ```{r}
