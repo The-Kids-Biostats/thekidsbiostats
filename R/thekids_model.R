@@ -3,8 +3,7 @@
 #' This function fits a statistical model to the given dataset using a specified formula
 #' based on the dependent (`y`) and independent (`x` and `formula`) variables.
 #' After fitting, the model is passed to a dedicated output handler (`thekids_model_output`)
-#' for further processing or customization. Supported model types include linear regression,
-#' negative binomial regression, and quantile regression.
+#' for further processing or customization. The only supported model type is linear regression.
 #'
 #' @param data A data frame containing the variables to be used in the model.
 #' @param y Character string specifying the name of the dependent variable.
@@ -12,11 +11,11 @@
 #' @param formula Optional character string specifying additional terms to include in the formula.
 #'   If not provided, the formula will be auto-generated as \code{y ~ x}.
 #' @param model Character string specifying the type of model to fit.
-#'   Currently supported are \code{"linear"}, \code{"negbin"}, or \code{"quantile"}.
+#'   Currently the only supported value is \code{"linear"}.
 #' @param ... Additional arguments passed to the underlying modeling functions.
 #'
 #' @return Model output relating to the appropriate modeling function
-#'   (e.g., \code{\link[stats]{lm}}, \code{\link[MASS]{glm.nb}}, or \code{\link[quantreg]{rq}}).
+#'   (e.g., \code{\link[stats]{lm}}).
 #'   This is the same object returned by \code{\link{thekids_model_output}} if the latter is
 #'   called directly.
 #'
@@ -41,25 +40,13 @@
 #' thekids_model(mtcars %>% mutate(cyl = as.factor(cyl)), y = "mpg", x = "cyl", model = "linear")
 #' }
 #'
-#' # Example 3: Quantile regression
-#' \dontrun{
-#' library(quantreg)
-#' data(engel)
-#' thekids_model(engel, y = "foodexp", x = "income", model = "quantile", tau = 0.5)
-#' }
-#'
 #' @seealso \code{\link{thekids_model_output}}
 #'
 #' @export
 thekids_model <- function(data, y, x, formula = "", model = "linear", ...){
 
   # Check for valid model
-  if(!model %in% c(
-    "linear"#,
-    # "negbin",
-    # "quantile",
-    # "ordinal"
-    )) {
+  if(!model %in% c("linear")) {
     stop("Model type not yet supported.")
   }
 
@@ -72,7 +59,7 @@ thekids_model <- function(data, y, x, formula = "", model = "linear", ...){
 
   # Reduce data to only columns used in analysis and only complete-case rows.
   vars <- formula %>%
-    str_split("\\+") %>%
+    stringr::str_split("\\+") %>%
     purrr::flatten_chr() %>%
     stringr::str_trim()
 
@@ -83,15 +70,6 @@ thekids_model <- function(data, y, x, formula = "", model = "linear", ...){
   # Run model
   if(model == "linear") {
     mod <- stats::lm(formula = form, data = dat_mod, ...)
-  }
-  if(model == "negbin") {
-    mod <- MASS::glm.nb(formula = form, data = dat_mod, ...)
-  }
-  if(model == "quantile") {
-    mod <- quantreg::rq(formula = form, data = dat_mod, ...)
-  }
-  if(model == "ordinal") {
-    mod <- ordinal::clm(formula = form, data = dat_mod, ...)
   }
 
   thekids_model_output(mod, by = x, data = dat_mod, ...)

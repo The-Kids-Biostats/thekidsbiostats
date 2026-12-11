@@ -34,8 +34,10 @@ update_columns <- function(data, dict, old=NULL, new=NULL, label=NULL, reorder=F
       ext <- tolower(tools::file_ext(dict))
 
       if (ext %in% c("csv", "txt")) {
+        rlang::check_installed("readr", reason = "to read CSV dictionaries.")
         dict <- readr::read_csv(dict, show_col_types = FALSE)
       } else if (ext == "xlsx") {
+        rlang::check_installed("openxlsx", reason = "to read Excel dictionaries.")
         dict <- openxlsx::read.xlsx(dict)
       } else if (ext == "rds") {
         dict <- readRDS(dict)
@@ -275,10 +277,6 @@ make_column_dict <- function(data, quiet=FALSE, auto_clean=TRUE, new_names=NULL,
   }
 
   if (auto_clean){
-    if (!requireNamespace("janitor", quietly = TRUE)) {
-      stop("Package 'janitor' to automatically rename columns.", call. = FALSE)
-    }
-
     new_names <- janitor::make_clean_names(new_names, ...)
   }
 
@@ -325,7 +323,7 @@ make_column_dict <- function(data, quiet=FALSE, auto_clean=TRUE, new_names=NULL,
     } else if (ext == "rds") {
       saveRDS(dict, file = file)
     } else if (tolower(ext) == "r") {
-      readr::write_file(dict_text, file = file)
+      writeLines(as.character(dict_text), con = file)
     } else {
       stop("Unsupported file extension. Use .csv, .xls/.xlsx, .rds or .R", call. = FALSE)
     }

@@ -17,6 +17,7 @@
 #' is determined by the specific method implementation for the model type.
 #'
 #' @import patchwork
+#' @import ggfortify
 #' @importFrom rlang .data
 #'
 #' @examples
@@ -51,11 +52,6 @@ thekids_model_output <- function(model, by = NULL, data = NULL, ...) {
 #' @exportS3Method thekidsbiostats::thekids_model_output
 thekids_model_output.lm <- function(model, by, data = NULL, ...) {
 
-  # Ensure broom.helpers is installed
-  rlang::check_installed("broom.helpers", reason = "needed for gtsummary::tbl_regression")
-
-  # Ensure patchwork is installed
-  rlang::check_installed("patchwork", reason = "needed for combining diagnostic plots")
 
 
 
@@ -102,7 +98,7 @@ thekids_model_output.lm <- function(model, by, data = NULL, ...) {
 
     mod_desc_plot <- mod_dat %>%
       dplyr::mutate(x = .data[[by]]) %>%
-      ggplot2::ggplot(aes(x = .data$x, y = .data[[y]])) +
+      ggplot2::ggplot(ggplot2::aes(x = .data$x, y = .data[[y]])) +
       ggplot2::geom_jitter(width = 0.05, height = 0.05, alpha = 0.5, size = 3,col = thekidsbiostats::thekids_colours[[3]]) +
       ggplot2::geom_smooth(fill = thekidsbiostats::thekids_colours[[1]], col = thekidsbiostats::thekids_colours[[1]],
                   method = "lm") +
@@ -114,7 +110,7 @@ thekids_model_output.lm <- function(model, by, data = NULL, ...) {
            x = by)
   }
 
-  mod_diag <- ggfortify:::autoplot.lm(model)
+  mod_diag <- ggplot2::autoplot(model)
 
   mod_diag <- purrr::map(mod_diag, function(p) p + thekids_theme())
 

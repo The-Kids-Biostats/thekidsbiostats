@@ -181,9 +181,9 @@ thekids_theme <- function(base_size = 11,
         margin = ggplot2::margin(l=8, r=4, t=8, b=8)
       ),
       strip.background = ggplot2::element_rect(fill = strip.background, colour = "grey75", linewidth = 1),
-      legend.title = element_text(size = base_size * 0.9, face = "bold"),
-      legend.text  = element_text(size = base_size * 0.8),
-      legend.key.size = unit(base_size * 0.05, "cm"),
+      legend.title = ggplot2::element_text(size = base_size * 0.9, face = "bold"),
+      legend.text  = ggplot2::element_text(size = base_size * 0.8),
+      legend.key.size = ggplot2::unit(base_size * 0.05, "cm"),
       plot.background = ggplot2::element_rect(fill = "white", colour = "white"),
       plot.margin = ggplot2::margin(t = 10, r = 15, b = 10, l = 10),
       panel.spacing = ggplot2::unit(1, "lines")

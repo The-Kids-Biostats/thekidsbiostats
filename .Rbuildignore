@@ -12,3 +12,4 @@
 ^data-raw$
 ^\.positai$
 ^\.claude$
+^DEPENDENCY_AUDIT\.md$
