@@ -166,10 +166,11 @@ table_coerce <- function(x, date_fix) {
       gtsummary::as_flex_table()
   } else if(any(class(x) %in% c("tinytable"))){
     table_out <- x %>%
-      save_tt("html") %>%
-      read_html() %>%
-      html_table() %>%
-      pluck(1) %>%
+      tinytable::save_tt("html") %>%
+      rvest::read_html() %>%
+      rvest::html_element("table") %>%
+      rvest::html_table() %>%
+      date_format(date_fix = date_fix) %>%
       flextable::flextable()
   } else if(any(class(x) %in% c("gt_tbl"))){
     table_out <- x %>%
