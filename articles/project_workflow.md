@@ -121,7 +121,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#>  [1] thekidsbiostats_1.10.3 flextable_0.10.5       gtsummary_2.7.0       
+#>  [1] thekidsbiostats_1.11.0 flextable_0.10.5       gtsummary_2.7.0       
 #>  [4] lubridate_1.9.5        forcats_1.0.1          stringr_1.6.0         
 #>  [7] dplyr_1.2.1            purrr_1.2.2            readr_2.2.0           
 #> [10] tidyr_1.3.2            tibble_3.3.1           ggplot2_4.0.5         

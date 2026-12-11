@@ -1,5 +1,13 @@
 # Changelog
 
+## thekidsbiostats 1.11.0
+
+- Transition font management from extrafont to systemfont
+- Clean-up the Imported and Suggested packages
+- General tidy of external function calls
+- Updated package DESCRIPTION
+- Updated package README.md
+
 ## thekidsbiostats 1.10.3
 
 - Added tinytable functionality to thekids_table()
