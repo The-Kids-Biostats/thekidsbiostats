@@ -1,7 +1,6 @@
-
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# thekidsbiostats <a href="https://the-kids-biostats.github.io/thekidsbiostats/"><img src="man/figures/logo.png" align="right" height="138" alt="thekidsbiostats website" /></a>
+# thekidsbiostats <a href="https://the-kids-biostats.github.io/thekidsbiostats/"></a>
 
 [![name status
 badge](https://the-kids-biostats.r-universe.dev/badges/:name)](https://the-kids-biostats.r-universe.dev/)
@@ -18,13 +17,6 @@ This package contains formatting templates and a suite of helper
 functions used and developed by the Biostatistics team at The Kids
 Research Institute Australia.
 
-All templates and themes in this package use the “Barlow” font family
-which is not installed by default on many machines. It can be installed
-here:
-
-- <https://fonts.google.com/specimen/Barlow>
-- <https://fonts.google.com/specimen/Barlow+Semi+Condensed>
-
 # Getting started
 
 ## Installing the package
@@ -34,15 +26,20 @@ from the R-universe with the following:
 
     install.packages("thekidsbiostats", repos = "https://the-kids-biostats.r-universe.dev", dependencies = TRUE)
 
-Alternatively, the package can be installed via `remotes`:
+Alternatively, the package can be installed directly from GitHub via `remotes`:
 
     remotes::install_github("The-Kids-Biostats/thekidsbiostats", build_vignettes = TRUE, dependencies = TRUE)
 
 ## Registering fonts
 
-Because the “Barlow” font is utilised by default on many machines, it
-needs to be installed once. When the package loads, it checks for
-Barlow and, if it is missing, shows a reminder. To install it, run:
+All templates and themes in this package use the “Barlow” font family
+which is not installed by default on many machines. It can be installed
+here:
+
+- [https://fonts.google.com/specimen/Barlow](https://fonts.google.com/specimen/Barlow)
+- [https://fonts.google.com/specimen/Barlow+Semi+Condensed](https://fonts.google.com/specimen/Barlow+Semi+Condensed)
+
+Or by running:
 
     thekidsbiostats::install_barlow()
 
@@ -60,6 +57,7 @@ whether it is available with `thekidsbiostats::barlow_available()`.
 At the moment, vignettes exist for:
 
 - Data manipulation functions (`data_manipulations`)
+- Cleaning Columns (`cleaning_columns`)
 - Model output functions (`model_output`)
 - Project workflow functions (`project_workflow`)
 - “The Kids” theming functions (`thekids_theming`)
@@ -67,35 +65,35 @@ At the moment, vignettes exist for:
 
 Accessing these vignettes can be done two ways:
 
-1)  Via the [package
-    website](https://the-kids-biostats.github.io/thekidsbiostats/).
-2)  Using `utils::browseVignettes(package = "thekidsbiostats")`
-    - Opens vignette via web browser.
-3)  Using `vignette(x, package = "thekidsbiostats")` where x is the
-    function name
-    - Opens the vignette in the “Help” tab of RStudio.
+1) Via the [package
+   website](https://the-kids-biostats.github.io/thekidsbiostats/).
+2) Using `vignette(package = "thekidsbiostats")`
+   - Opens vignette via web browser.
+3) Using `vignette(x, package = "thekidsbiostats")` where x is the
+   vignette name
+   - Opens the vignette in the “Help” tab of RStudio or Positron.
 
 # Using the package
 
 See
 [here](https://the-kids-biostats.github.io/posts/2025-01-23_thekids_package/thekids_package.html)
-for a broad walkthough of the package and its functionalities.
+for a broad walkthrough of the package and its functionalities.
 
 ## Workflow creation
 
 To make use of our project structure templates for a new project, follow
 the following steps:
 
-1.  Open RStudio.
-2.  Navigate to the “Create New Project” addin, or run
-    `thekidsbiostats::create_project()`.
-    - These functionalities contain various parameters to tweak how you
-      would like to set up your project structure which can be read in
-      the documentation.
-    - Branded Quarto templates can be created within the “Create
-      Project” addin, directly via the “Create Report Template” addin or
-      by running `thekidsbiostats::create_template()`.
-      - Either `.html` or `.docx` templates can be created.
+1. Open RStudio or Positron.
+2. Navigate to the “Create New Project” addin, or run
+   `thekidsbiostats::create_project_addin()`.
+   - These functionalities contain various parameters to tweak how you
+     would like to initialise your project structure which can be read in
+     the documentation.
+   - Branded Quarto templates can be quickly created within the “Create
+     Project” addin, directly via the “Create Report Template” addin or
+     by running `thekidsbiostats::create_template_addin()`.
+     - Either `.html` or `.docx` templates can be created.
 
 ## Theming
 
@@ -103,11 +101,68 @@ Using functions that automatically apply a set of formatting options to
 plots and tables saves time, allowing us to focus on the analysis and
 interpretation.
 
-- Formatting plots: `theme_thekids()`
-- Formatting tables: `thekids_table()`
+- Formatting tables:
+
+```{r}
+...
+   |> `thekids_table()`
+```
+
+- Formatting plots:
+
+```{r}
+...
+    `thekids_theme()` +
+    `scale_colour_thekids()` +
+    `scale_fill_thekids()`
+```
+
+### The Kids Colours
+
+The Institute's colours are stored in the `thekids_colours` object. Each main colour can be accessed by name, and each has a 50% tint (`_50`) and a 10% tint (`_10`) variant.
+
+```r
+names(thekids_colours)
+thekids_colours$teal
+thekids_colours$saffron_50
+thekids_colours$midnightblue_10
+
+```
+
+The Kids palette can be visualised using the function: `thekids_showpalette()`
+
+![The Kids colour palette](man/figures/thekids_palette.png)
 
 ## Helper functions
 
-- `thekids_model()`
-- `round_vec()` & `round_df()`
-- `fct_case_when()`
+The helper functions are grouped below by the part of the analysis they support. The full list, with arguments and examples, is in the [function reference](https://the-kids-biostats.github.io/thekidsbiostats/reference/index.html).
+
+### Project setup
+
+- `create_project()` sets up a standard project folder structure, and
+- `create_template()` creates a branded Quarto report template.
+
+### Cleaning and labelling data
+
+- `make_column_dict()` and `update_columns()` rename columns and attach labels from a dictionary, and `relabel_columns()` adds labels to columns that already have their names.
+- `fct_case_when()` works like `dplyr::case_when()`, but returns an ordered factor.
+- `clean_REDCap()` applies factor levels and column types from a REDCap data dictionary.
+
+### Modelling and reporting results
+
+- `thekids_model()` fits a linear, negative binomial or quantile regression model and passes it to `thekids_model_output()`, which produces standard output.
+- `round_vec()` and `round_df()` round numbers while keeping trailing zeros, so reported values line up.
+
+### Plots and tables
+
+- `theme_thekids()` (or `thekids_theme()`) applies the Institute's theme to ggplot2 plots,
+- `scale_colour_thekids()` and `scale_fill_thekids()` supply its colour palettes.
+- `thekids_colours$...` is a named list for accessing The Kids colours.
+- `thekids_save()` saves plots at standard sizes.
+
++ `thekids_table()` formats data frames, gtsummary tables and kable output as a flextable.
++ `modify_labels()` styles the label cells of a flextable table.
+
+### Addins
+
+Addins for RStudio and Positron insert Quarto callouts, margins and model tabsets, and open the project and template builders. Access these from the Rstudio Addins menu or in Positron by opening the Command Palette (Ctrl+Shift+P on Windows/Linux, Cmd+Shift+P on macOS) and run **R: Run RStudio Addin**`.
