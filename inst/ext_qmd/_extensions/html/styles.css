@@ -1,3 +1,15 @@
+/* Code-tools menu: it sits inside the title banner, so Quarto's banner link
+   colour (.quarto-title-banner a, near-white) turns its items white on white.
+   Restore the normal dropdown text colours. */
+.quarto-title-banner .dropdown-menu .dropdown-item {
+  color: var(--bs-dropdown-link-color);
+}
+
+.quarto-title-banner .dropdown-menu .dropdown-item:hover,
+.quarto-title-banner .dropdown-menu .dropdown-item:focus {
+  color: var(--bs-dropdown-link-hover-color);
+}
+
 /* Set Barlow in places where the YAML setting is not reaching */
 /* and establish Arial as the fall back as opposed to Times */
 
