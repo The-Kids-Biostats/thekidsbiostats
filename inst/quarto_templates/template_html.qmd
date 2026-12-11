@@ -13,7 +13,7 @@ title-block-banner: "#1F3B73"
 format:
   html:
     template-partials:
-      - "_extensions/html/title-block.html"
+      - "_extensions/html/title-metadata.html"
     css: "_extensions/html/styles.css"
     embed-resources: true
     html-table-processing: none
