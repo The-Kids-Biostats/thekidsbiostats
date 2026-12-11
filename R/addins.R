@@ -755,6 +755,7 @@ create_template_addin <- function() {
   default_subtitle <- "Subtitle or Project Name"
   default_name <- Sys.info()[["user"]]
   default_affiliation <- "The Kids Research Institute Australia, Perth, WA, Australia"
+  default_stage <- "Stage Name"
   default_reproducibility <- TRUE
 
   # Check pattern: first two uppercase, third lowercase
@@ -875,7 +876,8 @@ create_template_addin <- function() {
           shiny::textInput("title", "Title", value = default_title),
           shiny::textInput("subtitle", "Subtitle", value = default_subtitle),
           shiny::textInput("author", "Author Name", value = default_name),
-          shiny::textInput("affiliation", "Affiliation", value = default_affiliation)
+          shiny::textInput("affiliation", "Affiliation", value = default_affiliation),
+          shiny::textInput("stage", "Stage", value = default_stage)
         ),
         shiny::br(),
         shiny::actionLink("toggle_code",
@@ -1087,6 +1089,7 @@ create_template_addin <- function() {
             subtitle = input$subtitle,
             author = input$author,
             affiliation = input$affiliation,
+            stage = input$stage,
             include_reproducibility = input$reproducibility,
             echo = input$show_code,
             code_fold = input$code_fold,

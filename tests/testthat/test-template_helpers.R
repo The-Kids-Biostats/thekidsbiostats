@@ -91,8 +91,8 @@ test_that("update_qmd_template updates title, subtitle, author and affiliation",
 
   expect_true(any(out == 'title: "New Title"'))
   expect_true(any(out == 'subtitle: "New Sub"'))
-  expect_true(any(out == '  name: "New Author"'))
-  expect_true(any(out == '  - "New Aff, WA"'))
+  expect_true(any(out == '  - name: "New Author"'))
+  expect_true(any(out == '      - name: "New Aff, WA"'))
 })
 
 test_that("update_qmd_template sets code chunk YAML options", {
@@ -127,4 +127,11 @@ test_that("render_preview writes lines to an html file and returns its path", {
   expect_true(file.exists(path))
   expect_equal(tools::file_ext(path), "html")
   expect_equal(readLines(path, warn = FALSE), lines)
+})
+
+test_that("update_qmd_template updates stage", {
+  lines <- qmd_fixture()
+  out <- update_qmd_template(lines, stage = "Interim Analysis")
+
+  expect_true(any(out == 'stage: "Interim Analysis"'))
 })

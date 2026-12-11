@@ -30,3 +30,26 @@ test_that("Advanced section is initially hidden", {
   html <- render_app_html(create_template_addin())
   expect_true(grepl("display: none", html))  # advanced_ui div hidden
 })
+
+test_that("UI contains the Stage input", {
+  html <- render_app_html(create_template_addin())
+  expect_match(html, 'id="stage"', fixed = TRUE)
+})
+
+test_that("Create passes the stage input to create_template", {
+  server <- create_template_addin()$serverFuncSource()
+  captured <- list()
+  mockery::stub(server, "folder_selected", function(...) tempfile("dest"))
+  mockery::stub(server, "create_template", function(...) captured <<- list(...))
+
+  shiny::testServer(server, {
+    session$setInputs(
+      browse = 1, file_name = "report", ext_name = "html", title = "T",
+      subtitle = "S", author = "A", affiliation = "F", stage = "Interim Analysis",
+      reproducibility = TRUE, show_code = FALSE, code_fold = TRUE,
+      code_tools = TRUE, create = 1
+    )
+  })
+
+  expect_equal(captured$stage, "Interim Analysis")
+})

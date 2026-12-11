@@ -31,15 +31,15 @@ update_qmd_template <- function(lines, title = NULL, subtitle = NULL,
 
   # Author name (usually inside 'author:\n  - name: "J Smith"')
   if (!is.null(author)) {
-    lines <- sub('^(\\s*)name:.*$', paste0('\\1name: "', author, '"'), lines)
+    lines <- sub('^(\\s*(- )?)name:.*$', paste0('\\1name: "', author, '"'), lines)
   }
 
   # Affiliation (multi-line block)
   if (!is.null(affiliation)) {
-    aff_index <- grep("^\\s*affiliation:", lines)
+    aff_index <- grep("^\\s*affiliations:\\s*$", lines)
 
     if (length(aff_index) == 1 && aff_index + 1 <= length(lines)) {
-      lines[aff_index + 1] <- paste0('  - "', affiliation, '"')
+      lines[aff_index + 1] <- sub("name:.*$", paste0('name: "', affiliation, '"'), lines[aff_index + 1])
     }
   }
 
