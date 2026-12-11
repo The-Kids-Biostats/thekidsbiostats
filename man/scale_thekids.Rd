@@ -13,7 +13,7 @@ scale_fill_thekids(
   reverse = FALSE,
   begin = 0,
   end = 1,
-  na.value = thekids_colours$coolgrey_50,
+  na.value = "coolgrey_50",
   ...
 )
 
@@ -23,7 +23,7 @@ scale_colour_thekids(
   reverse = FALSE,
   begin = 0,
   end = 1,
-  na.value = thekids_colours$coolgrey_50,
+  na.value = "coolgrey_50",
   ...
 )
 
@@ -33,7 +33,7 @@ scale_color_thekids(
   reverse = FALSE,
   begin = 0,
   end = 1,
-  na.value = thekids_colours$coolgrey_50,
+  na.value = "coolgrey_50",
   ...
 )
 }
@@ -48,7 +48,7 @@ scale_color_thekids(
 
 \item{end}{A numeric value between 0 and 1 at which the colour palette should end.}
 
-\item{na.value}{A colour to use for missing values (Default='coolgrey_50').}
+\item{na.value}{A named colour, hex code or one of the colours from The Kids palette, see \link{thekids_colours} for available colour names. (default: coolgrey_50)}
 
 \item{...}{Additional arguments passed to \code{discrete_scale()} and
 \code{scale_colour_gradientn()}/\code{scale_fill_gradientn()}, used respectively when discrete is TRUE or FALSE}

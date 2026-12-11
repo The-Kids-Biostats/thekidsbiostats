@@ -89,4 +89,4 @@ Config/testthat/edition: 3
 URL: https://github.com/the-kids-biostats/thekidsbiostats, https://the-kids-biostats.github.io/thekidsbiostats/
 BugReports: https://github.com/the-kids-biostats/thekidsbiostats/issues
 Language: en-GB
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
