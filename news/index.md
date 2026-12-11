@@ -1,5 +1,9 @@
 # Changelog
 
+## thekidsbiostats 1.10.2
+
+- Fixed header code tools font colours.
+
 ## thekidsbiostats 1.10.1
 
 - Fixed Rstudio API folder selection
