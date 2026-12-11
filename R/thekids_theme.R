@@ -128,13 +128,19 @@ thekids_theme <- function(base_size = 11,
   base_family <- base_family %||% default_font
 
   # Ensure the font is available before applying it
-  if (!(base_family %in% sysfonts::font_families())) {
-    tryCatch({
+  if (base_family == default_font) {
+    # Barlow: use the local install, downloading once if missing
+    loaded <- barlow_sysfont()
+  } else if (base_family %in% sysfonts::font_families()) {
+    loaded <- TRUE
+  } else {
+    loaded <- tryCatch({
       sysfonts::font_add_google(base_family, base_family)
-    }, error = function(e) {
-      warning("Could not load Google Font: ", base_family, ". Defaulting to: ", default_font)
-      base_family <- default_font
-    })
+      TRUE
+    }, error = function(e) FALSE)
+  }
+  if (!isTRUE(loaded)) {
+    warning("Could not load Google Font: ", base_family, ". Defaulting to: ", default_font)
   }
 
   # Ensure showtext is active ONLY when a custom font is specified
