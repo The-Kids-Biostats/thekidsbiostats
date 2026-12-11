@@ -1,17 +1,15 @@
 Package: thekidsbiostats
-Title: Report Templates and general use functions - The Kids Research Institute Australia, Biostatistics Team
+Title: Toolkit of Analysis, Reporting and Utility Helpers for Biostatistics at The Kids
 Version: 1.10.2
 Authors@R: c(person("Matt", "Cooper", email = "Matt.Cooper@thekids.org.au", role = c("aut", "cre")),
-             person("Zac", "Dempsey", email = "Zac.Dempsey@thekids.org.au", role = c("aut")),
              person("Wesley", "Billingham", email = "Wesley.Billingham@thekids.org.au", role = c("aut")),
-             person("Robin", "van de Meeberg", email = "Robin.vandeMeeberg@thekids.org.au", role = c("aut")))
-Description: This package includes RMarkdown and ioslides templates that incorporate
-    the The Kid's style guide and emulate the Institutes Web theme.
-    Currently, templates are available to produce stand-alone HTML reports
-    and ioslides presentations. These templates also include colour palates
-    that will automatically reproduce The Kids style in R graphics. A
-    number of helper functions and data-sets are also available. Currently, this is
-    in transition from previous branding to new branding, with added functionality.
+             person("Robin", "van de Meeberg", email = "Robin.vandeMeeberg@thekids.org.au", role = c("aut")),
+             person("Zac", "Dempsey", email = "Zac.Dempsey@thekids.org.au", role = c("aut")))
+Description: Tools used by the Biostatistics team at The Kids Research Institute Australia to standardise
+    how analysis projects are initialised, cleaned, structured and reported. The package aims to reduce
+    friction by minimising repeated tasks across the entire analysis lifecycle. It scaffolds new projects,
+    and Quarto report templates, it aids users in quickly turning raw study datasets into tidy and labelled
+    data, and produces conistent model outputs, tables and figures with the visual identity of The Kids brand.
 Date: 2026-12-11
 License: MIT + file LICENSE
 LazyData: true
