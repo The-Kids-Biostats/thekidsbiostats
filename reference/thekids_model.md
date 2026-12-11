@@ -4,8 +4,7 @@ This function fits a statistical model to the given dataset using a
 specified formula based on the dependent (`y`) and independent (`x` and
 `formula`) variables. After fitting, the model is passed to a dedicated
 output handler (`thekids_model_output`) for further processing or
-customization. Supported model types include linear regression, negative
-binomial regression, and quantile regression.
+customization. The only supported model type is linear regression.
 
 ## Usage
 
@@ -36,8 +35,8 @@ thekids_model(data, y, x, formula = "", model = "linear", ...)
 
 - model:
 
-  Character string specifying the type of model to fit. Currently
-  supported are `"linear"`, `"negbin"`, or `"quantile"`.
+  Character string specifying the type of model to fit. Currently the
+  only supported value is `"linear"`.
 
 - ...:
 
@@ -46,10 +45,8 @@ thekids_model(data, y, x, formula = "", model = "linear", ...)
 ## Value
 
 Model output relating to the appropriate modeling function (e.g.,
-[`lm`](https://rdrr.io/r/stats/lm.html),
-[`glm.nb`](https://rdrr.io/pkg/MASS/man/glm.nb.html), or
-[`rq`](https://rdrr.io/pkg/quantreg/man/rq.html)). This is the same
-object returned by
+[`lm`](https://rdrr.io/r/stats/lm.html)). This is the same object
+returned by
 [`thekids_model_output`](https://the-kids-biostats.github.io/thekidsbiostats/reference/thekids_model_output.md)
 if the latter is called directly.
 
@@ -82,12 +79,5 @@ thekids_model(mtcars, y = "mpg", x = "wt", model = "linear")
 # Example 2: Linear model with factor
 if (FALSE) { # \dontrun{
 thekids_model(mtcars %>% mutate(cyl = as.factor(cyl)), y = "mpg", x = "cyl", model = "linear")
-} # }
-
-# Example 3: Quantile regression
-if (FALSE) { # \dontrun{
-library(quantreg)
-data(engel)
-thekids_model(engel, y = "foodexp", x = "income", model = "quantile", tau = 0.5)
 } # }
 ```

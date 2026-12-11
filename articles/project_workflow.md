@@ -143,11 +143,12 @@ sessionInfo()
 #> [37] fastmap_1.2.0           grid_4.6.2              cli_3.6.6              
 #> [40] magrittr_2.0.5          patchwork_1.3.2         withr_3.0.3            
 #> [43] gdtools_0.6.0           scales_1.4.0            promises_1.5.0         
-#> [46] timechange_0.4.0        rmarkdown_2.32          officer_0.7.9          
-#> [49] otel_0.3.0              askpass_1.2.1           ragg_1.6.0             
-#> [52] hms_1.1.4               shiny_1.16.0            evaluate_1.0.5         
-#> [55] knitr_1.52              rlang_1.3.0             Rcpp_1.1.2             
-#> [58] xtable_1.8-8            glue_1.8.1              xml2_1.6.0             
-#> [61] rstudioapi_0.19.0       jsonlite_2.0.0          R6_2.6.1               
-#> [64] systemfonts_1.3.6       fs_2.1.0                shinyFiles_0.9.4
+#> [46] timechange_0.4.0        ggfortify_0.4.25        rmarkdown_2.32         
+#> [49] officer_0.7.9           otel_0.3.0              gridExtra_2.3.1        
+#> [52] hms_1.1.4               askpass_1.2.1           ragg_1.6.0             
+#> [55] shiny_1.16.0            evaluate_1.0.5          knitr_1.52             
+#> [58] rlang_1.3.0             Rcpp_1.1.2              xtable_1.8-8           
+#> [61] glue_1.8.1              xml2_1.6.0              rstudioapi_0.19.0      
+#> [64] jsonlite_2.0.0          R6_2.6.1                systemfonts_1.3.6      
+#> [67] fs_2.1.0                shinyFiles_0.9.4
 ```
