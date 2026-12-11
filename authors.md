@@ -4,25 +4,25 @@
 
 - **Matt Cooper**. Author, maintainer.
 
-- **Zac Dempsey**. Author.
-
 - **Wesley Billingham**. Author.
 
 - **Robin van de Meeberg**. Author.
+
+- **Zac Dempsey**. Author.
 
 ## Citation
 
 Source:
 [`DESCRIPTION`](https://github.com/the-kids-biostats/thekidsbiostats/blob/main/DESCRIPTION)
 
-Cooper M, Dempsey Z, Billingham W, van de Meeberg R (2026).
-*thekidsbiostats: Report Templates and general use functions - The Kids
-Research Institute Australia, Biostatistics Team*. R package version
-1.10.3, <https://github.com/the-kids-biostats/thekidsbiostats>.
+Cooper M, Billingham W, van de Meeberg R, Dempsey Z (2026).
+*thekidsbiostats: Toolkit of Analysis, Reporting and Utility Helpers for
+Biostatistics at The Kids*. R package version 1.10.3,
+<https://github.com/the-kids-biostats/thekidsbiostats>.
 
     @Manual{,
-      title = {thekidsbiostats: Report Templates and general use functions - The Kids Research Institute Australia, Biostatistics Team},
-      author = {Matt Cooper and Zac Dempsey and Wesley Billingham and Robin {van de Meeberg}},
+      title = {thekidsbiostats: Toolkit of Analysis, Reporting and Utility Helpers for Biostatistics at The Kids},
+      author = {Matt Cooper and Wesley Billingham and Robin {van de Meeberg} and Zac Dempsey},
       year = {2026},
       note = {R package version 1.10.3},
       url = {https://github.com/the-kids-biostats/thekidsbiostats},

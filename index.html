@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Report Templates and general use functions - The Kids Research Institute Australia, Biostatistics Team • thekidsbiostats</title>
+<title>Toolkit of Analysis, Reporting and Utility Helpers for Biostatistics at The Kids • thekidsbiostats</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -15,9 +15,9 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Barlow-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Report Templates and general use functions - The Kids Research Institute Australia, Biostatistics Team">
-<meta name="description" content="This package includes RMarkdown and ioslides templates that incorporate the The Kid's style guide and emulate the Institutes Web theme. Currently, templates are available to produce stand-alone HTML reports and ioslides presentations. These templates also include colour palates that will automatically reproduce The Kids style in R graphics. A number of helper functions and data-sets are also available. Currently, this is in transition from previous branding to new branding, with added functionality.">
-<meta property="og:description" content="This package includes RMarkdown and ioslides templates that incorporate the The Kid's style guide and emulate the Institutes Web theme. Currently, templates are available to produce stand-alone HTML reports and ioslides presentations. These templates also include colour palates that will automatically reproduce The Kids style in R graphics. A number of helper functions and data-sets are also available. Currently, this is in transition from previous branding to new branding, with added functionality.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Toolkit of Analysis, Reporting and Utility Helpers for Biostatistics at The Kids">
+<meta name="description" content="Tools used by the Biostatistics team at The Kids Research Institute Australia to standardise how analysis projects are initialised, cleaned, structured and reported. The package aims to reduce friction by minimising repeated tasks across the entire analysis lifecycle. It scaffolds new projects, and Quarto report templates, it aids users in quickly turning raw study datasets into tidy and labelled data, and produces conistent model outputs, tables and figures with the visual identity of The Kids brand.">
+<meta property="og:description" content="Tools used by the Biostatistics team at The Kids Research Institute Australia to standardise how analysis projects are initialised, cleaned, structured and reported. The package aims to reduce friction by minimising repeated tasks across the entire analysis lifecycle. It scaffolds new projects, and Quarto report templates, it aids users in quickly turning raw study datasets into tidy and labelled data, and produces conistent model outputs, tables and figures with the visual identity of The Kids brand.">
 <meta property="og:image" content="https://the-kids-biostats.github.io/thekidsbiostats/logo.png">
 </head>
 <body>
@@ -74,17 +74,12 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="thekidsbiostats-">thekidsbiostats 
+<img src="logo.png" class="logo" alt=""><h1 id="thekidsbiostats-">thekidsbiostats <a href="https://the-kids-biostats.github.io/thekidsbiostats/"></a>
 <a class="anchor" aria-label="anchor" href="#thekidsbiostats-"></a>
 </h1>
 </div>
 <p><a href="https://the-kids-biostats.r-universe.dev/" class="external-link"><img src="https://the-kids-biostats.r-universe.dev/badges/:name" alt="name status badge"></a> <a href="https://the-kids-biostats.r-universe.dev/thekidsbiostats" class="external-link"><img src="https://the-kids-biostats.r-universe.dev/thekidsbiostats/badges/version" alt="thekidsbiostats status badge"></a> <img src="https://github.com/The-Kids-Biostats/thekidsbiostats/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"><a href="https://app.codecov.io/gh/The-Kids-Biostats/thekidsbiostats" class="external-link"><img src="https://codecov.io/gh/The-Kids-Biostats/thekidsbiostats/graph/badge.svg" alt="Codecov test coverage"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <a href="https://doi.org/10.5281/zenodo.17240567" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17240567.svg" alt="DOI"></a></p>
 <p>This package contains formatting templates and a suite of helper functions used and developed by the Biostatistics team at The Kids Research Institute Australia.</p>
-<p>All templates and themes in this package use the “Barlow” font family which is not installed by default on many machines. It can be installed here:</p>
-<ul>
-<li><a href="https://fonts.google.com/specimen/Barlow" class="external-link uri">https://fonts.google.com/specimen/Barlow</a></li>
-<li><a href="https://fonts.google.com/specimen/Barlow+Semi+Condensed" class="external-link uri">https://fonts.google.com/specimen/Barlow+Semi+Condensed</a></li>
-</ul>
 </div>
 <div class="section level1">
 <h1 id="getting-started">Getting started<a class="anchor" aria-label="anchor" href="#getting-started"></a>
@@ -94,13 +89,18 @@
 </h2>
 <p>The Kids Research Institute Australia biostats package can be installed from the R-universe with the following:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"thekidsbiostats"</span>, <span class="at">repos =</span> <span class="st">"https://the-kids-biostats.r-universe.dev"</span>, <span class="at">dependencies =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
-<p>Alternatively, the package can be installed via <code>remotes</code>:</p>
+<p>Alternatively, the package can be installed directly from GitHub via <code>remotes</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"The-Kids-Biostats/thekidsbiostats"</span>, <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>, <span class="at">dependencies =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="registering-fonts">Registering fonts<a class="anchor" aria-label="anchor" href="#registering-fonts"></a>
 </h2>
-<p>Because the “Barlow” font is utilised by default on many machines, it needs to be installed once. When the package loads, it checks for Barlow and, if it is missing, shows a reminder. To install it, run:</p>
+<p>All templates and themes in this package use the “Barlow” font family which is not installed by default on many machines. It can be installed here:</p>
+<ul>
+<li><a href="https://fonts.google.com/specimen/Barlow" class="external-link">https://fonts.google.com/specimen/Barlow</a></li>
+<li><a href="https://fonts.google.com/specimen/Barlow+Semi+Condensed" class="external-link">https://fonts.google.com/specimen/Barlow+Semi+Condensed</a></li>
+</ul>
+<p>Or by running:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>thekidsbiostats<span class="sc">::</span><span class="fu">install_barlow</span>()</span></code></pre></div>
 <p>This downloads Barlow from Google Fonts once and stores it on your computer, so you only need to do it once per machine. You can check whether it is available with <code><a href="reference/install_barlow.html">thekidsbiostats::barlow_available()</a></code>.</p>
 <ul>
@@ -116,6 +116,7 @@
 <p>At the moment, vignettes exist for:</p>
 <ul>
 <li>Data manipulation functions (<code>data_manipulations</code>)</li>
+<li>Cleaning Columns (<code>cleaning_columns</code>)</li>
 <li>Model output functions (<code>model_output</code>)</li>
 <li>Project workflow functions (<code>project_workflow</code>)</li>
 <li>“The Kids” theming functions (<code>thekids_theming</code>)</li>
@@ -124,14 +125,14 @@
 <p>Accessing these vignettes can be done two ways:</p>
 <ol style="list-style-type: decimal">
 <li>Via the <a href="https://the-kids-biostats.github.io/thekidsbiostats/">package website</a>.</li>
-<li>Using <code>utils::browseVignettes(package = "thekidsbiostats")</code>
+<li>Using <code>vignette(package = "thekidsbiostats")</code>
 <ul>
 <li>Opens vignette via web browser.</li>
 </ul>
 </li>
-<li>Using <code>vignette(x, package = "thekidsbiostats")</code> where x is the function name
+<li>Using <code>vignette(x, package = "thekidsbiostats")</code> where x is the vignette name
 <ul>
-<li>Opens the vignette in the “Help” tab of RStudio.</li>
+<li>Opens the vignette in the “Help” tab of RStudio or Positron.</li>
 </ul>
 </li>
 </ol>
@@ -140,17 +141,17 @@
 <div class="section level1">
 <h1 id="using-the-package">Using the package<a class="anchor" aria-label="anchor" href="#using-the-package"></a>
 </h1>
-<p>See <a href="https://the-kids-biostats.github.io/posts/2025-01-23_thekids_package/thekids_package.html" class="external-link">here</a> for a broad walkthough of the package and its functionalities.</p>
+<p>See <a href="https://the-kids-biostats.github.io/posts/2025-01-23_thekids_package/thekids_package.html" class="external-link">here</a> for a broad walkthrough of the package and its functionalities.</p>
 <div class="section level2">
 <h2 id="workflow-creation">Workflow creation<a class="anchor" aria-label="anchor" href="#workflow-creation"></a>
 </h2>
 <p>To make use of our project structure templates for a new project, follow the following steps:</p>
 <ol style="list-style-type: decimal">
-<li>Open RStudio.</li>
-<li>Navigate to the “Create New Project” addin, or run <code><a href="reference/create_project.html">thekidsbiostats::create_project()</a></code>.
+<li>Open RStudio or Positron.</li>
+<li>Navigate to the “Create New Project” addin, or run <code><a href="reference/create_project_addin.html">thekidsbiostats::create_project_addin()</a></code>.
 <ul>
-<li>These functionalities contain various parameters to tweak how you would like to set up your project structure which can be read in the documentation.</li>
-<li>Branded Quarto templates can be created within the “Create Project” addin, directly via the “Create Report Template” addin or by running <code><a href="reference/create_template.html">thekidsbiostats::create_template()</a></code>.
+<li>These functionalities contain various parameters to tweak how you would like to initialise your project structure which can be read in the documentation.</li>
+<li>Branded Quarto templates can be quickly created within the “Create Project” addin, directly via the “Create Report Template” addin or by running <code><a href="reference/create_template_addin.html">thekidsbiostats::create_template_addin()</a></code>.
 <ul>
 <li>Either <code>.html</code> or <code>.docx</code> templates can be created.</li>
 </ul>
@@ -164,22 +165,81 @@
 </h2>
 <p>Using functions that automatically apply a set of formatting options to plots and tables saves time, allowing us to focus on the analysis and interpretation.</p>
 <ul>
-<li>Formatting plots: <code><a href="reference/thekids_theme.html">theme_thekids()</a></code>
-</li>
-<li>Formatting tables: <code><a href="reference/thekids_table.html">thekids_table()</a></code>
-</li>
+<li>Formatting tables:</li>
 </ul>
+<p><code>{r} ...    |&gt; `thekids_table()`</code></p>
+<ul>
+<li>Formatting plots:</li>
+</ul>
+<p><code>{r} ...     `thekids_theme()` +     `scale_colour_thekids()` +     `scale_fill_thekids()`</code></p>
+<div class="section level3">
+<h3 id="the-kids-colours">The Kids Colours<a class="anchor" aria-label="anchor" href="#the-kids-colours"></a>
+</h3>
+<p>The Institute’s colours are stored in the <code>thekids_colours</code> object. Each main colour can be accessed by name, and each has a 50% tint (<code>_50</code>) and a 10% tint (<code>_10</code>) variant.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">thekids_colours</span><span class="op">)</span></span>
+<span><span class="va">thekids_colours</span><span class="op">$</span><span class="va">teal</span></span>
+<span><span class="va">thekids_colours</span><span class="op">$</span><span class="va">saffron_50</span></span>
+<span><span class="va">thekids_colours</span><span class="op">$</span><span class="va">midnightblue_10</span></span></code></pre></div>
+<p>The Kids palette can be visualised using the function: <code><a href="reference/thekids_showpalette.html">thekids_showpalette()</a></code></p>
+<div class="float">
+<img src="reference/figures/thekids_palette.png" alt="The Kids colour palette"><div class="figcaption">The Kids colour palette</div>
+</div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="helper-functions">Helper functions<a class="anchor" aria-label="anchor" href="#helper-functions"></a>
 </h2>
+<p>The helper functions are grouped below by the part of the analysis they support. The full list, with arguments and examples, is in the <a href="https://the-kids-biostats.github.io/thekidsbiostats/reference/index.html">function reference</a>.</p>
+<div class="section level3">
+<h3 id="project-setup">Project setup<a class="anchor" aria-label="anchor" href="#project-setup"></a>
+</h3>
 <ul>
-<li><code><a href="reference/thekids_model.html">thekids_model()</a></code></li>
 <li>
-<code><a href="reference/round_vec.html">round_vec()</a></code> &amp; <code><a href="reference/round_df.html">round_df()</a></code>
-</li>
-<li><code><a href="reference/fct_case_when.html">fct_case_when()</a></code></li>
+<code><a href="reference/create_project.html">create_project()</a></code> sets up a standard project folder structure, and</li>
+<li>
+<code><a href="reference/create_template.html">create_template()</a></code> creates a branded Quarto report template.</li>
 </ul>
+</div>
+<div class="section level3">
+<h3 id="cleaning-and-labelling-data">Cleaning and labelling data<a class="anchor" aria-label="anchor" href="#cleaning-and-labelling-data"></a>
+</h3>
+<ul>
+<li>
+<code><a href="reference/make_column_dict.html">make_column_dict()</a></code> and <code><a href="reference/update_columns.html">update_columns()</a></code> rename columns and attach labels from a dictionary, and <code><a href="reference/relabel_columns.html">relabel_columns()</a></code> adds labels to columns that already have their names.</li>
+<li>
+<code><a href="reference/fct_case_when.html">fct_case_when()</a></code> works like <code><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">dplyr::case_when()</a></code>, but returns an ordered factor.</li>
+<li>
+<code><a href="reference/clean_REDCap.html">clean_REDCap()</a></code> applies factor levels and column types from a REDCap data dictionary.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="modelling-and-reporting-results">Modelling and reporting results<a class="anchor" aria-label="anchor" href="#modelling-and-reporting-results"></a>
+</h3>
+<ul>
+<li>
+<code><a href="reference/thekids_model.html">thekids_model()</a></code> fits a linear, negative binomial or quantile regression model and passes it to <code><a href="reference/thekids_model_output.html">thekids_model_output()</a></code>, which produces standard output.</li>
+<li>
+<code><a href="reference/round_vec.html">round_vec()</a></code> and <code><a href="reference/round_df.html">round_df()</a></code> round numbers while keeping trailing zeros, so reported values line up.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="plots-and-tables">Plots and tables<a class="anchor" aria-label="anchor" href="#plots-and-tables"></a>
+</h3>
+<ul>
+<li><p><code><a href="reference/thekids_theme.html">theme_thekids()</a></code> (or <code><a href="reference/thekids_theme.html">thekids_theme()</a></code>) applies the Institute’s theme to ggplot2 plots,</p></li>
+<li><p><code><a href="reference/scale_thekids.html">scale_colour_thekids()</a></code> and <code><a href="reference/scale_thekids.html">scale_fill_thekids()</a></code> supply its colour palettes.</p></li>
+<li><p><code>thekids_colours$...</code> is a named list for accessing The Kids colours.</p></li>
+<li><p><code><a href="reference/thekids_save.html">thekids_save()</a></code> saves plots at standard sizes.</p></li>
+<li><p><code><a href="reference/thekids_table.html">thekids_table()</a></code> formats data frames, gtsummary tables and kable output as a flextable.</p></li>
+<li><p><code><a href="reference/modify_labels.html">modify_labels()</a></code> styles the label cells of a flextable table.</p></li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="addins">Addins<a class="anchor" aria-label="anchor" href="#addins"></a>
+</h3>
+<p>Addins for RStudio and Positron insert Quarto callouts, margins and model tabsets, and open the project and template builders. Access these from the Rstudio Addins menu or in Positron by opening the Command Palette (Ctrl+Shift+P on Windows/Linux, Cmd+Shift+P on macOS) and run <strong>R: Run RStudio Addin</strong>`.</p>
+</div>
 </div>
 </div>
 
@@ -211,9 +271,9 @@
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
 <li>Matt Cooper <br><small class="roles"> Author, maintainer </small>   </li>
-<li>Zac Dempsey <br><small class="roles"> Author </small>   </li>
 <li>Wesley Billingham <br><small class="roles"> Author </small>   </li>
 <li>Robin van de Meeberg <br><small class="roles"> Author </small>   </li>
+<li>Zac Dempsey <br><small class="roles"> Author </small>   </li>
 </ul>
 </div>
 
@@ -224,7 +284,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Matt Cooper, Zac Dempsey, Wesley Billingham, Robin van de Meeberg.</p>
+  <p>Developed by Matt Cooper, Wesley Billingham, Robin van de Meeberg, Zac Dempsey.</p>
 </div>
 
 <div class="pkgdown-footer-right">
