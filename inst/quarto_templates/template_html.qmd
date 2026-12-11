@@ -2,13 +2,19 @@
 title: "Report Title"
 subtitle: "Subtitle or Project Name"
 author:
-  name: "J Smith"
-  affiliation:
-  - "The Kids Research Institute Australia, Perth, WA, Australia"
-date: "`r format(Sys.time(), '%d %B %Y')`"
+  - name: "J Smith"
+    affiliations:
+      - name: "The Kids Research Institute Australia, Perth, WA, Australia"
+stage: "Stage Name"
+date: today
+date-format: "DD MMMM YYYY"
 title-block-banner: "#1F3B73"
+
 format:
   html:
+    template-partials:
+      - "_extensions/html/title-block.html"
+    css: "_extensions/html/styles.css"
     embed-resources: true
     html-table-processing: none
     toc: true
@@ -16,15 +22,15 @@ format:
     code-tools: true
     code-fold: true
     mainfont: "Barlow"
-    include-in-header: 
+    include-in-header:
       text: |
         <style>
           @import url('https://fonts.googleapis.com/css2?family=Barlow&display=swap');
         </style>
-reference-location: margin 
-citation-location: margin 
-css: _extensions/html/styles.css
-editor_options: 
+
+reference-location: margin
+citation-location: margin
+editor_options:
   chunk_output_type: inline
 execute:
   echo: false

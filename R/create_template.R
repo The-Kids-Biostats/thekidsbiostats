@@ -11,6 +11,7 @@
 #' @param subtitle Subtitle of the report.
 #' @param author Author name (defaults to `Sys.info()[['user']]`).
 #' @param affiliation Affiliation of the author.
+#' @param stage Stage of Project Lifecycle (e.g. freetext, or options, Data Inspection, Initial Analysis, Interim Analysis, Final Analysis).
 #' @param include_reproducibility Whether or not to include a 'Reproducibility Information' section, which outputs the R session information (default: TRUE).
 #' @param echo Whether code is shown in the rendered report (default: FALSE).
 #' @param code_fold Whether shown code is folded by default (default: TRUE).
@@ -25,6 +26,7 @@ create_template <- function(file_name = NULL,
                             subtitle = NULL,
                             author = NULL,
                             affiliation = NULL,
+                            stage = NULL,
                             include_reproducibility = TRUE,
                             echo = FALSE,
                             code_fold = TRUE,
@@ -76,6 +78,7 @@ create_template <- function(file_name = NULL,
     subtitle = subtitle,
     author = author,
     affiliation = affiliation,
+    stage = stage,
     include_reproducibility = include_reproducibility,
     echo = echo,
     code_fold = code_fold,

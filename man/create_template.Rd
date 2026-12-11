@@ -12,6 +12,7 @@ create_template(
   subtitle = NULL,
   author = NULL,
   affiliation = NULL,
+  stage = NULL,
   include_reproducibility = TRUE,
   echo = FALSE,
   code_fold = TRUE,
@@ -33,6 +34,8 @@ create_template(
 \item{author}{Author name (defaults to \code{Sys.info()[['user']]}).}
 
 \item{affiliation}{Affiliation of the author.}
+
+\item{stage}{Stage of Project Lifecycle (e.g. freetext, or options, Data Inspection, Initial Analysis, Interim Analysis, Final Analysis).}
 
 \item{include_reproducibility}{Whether or not to include a 'Reproducibility Information' section, which outputs the R session information (default: TRUE).}
 
