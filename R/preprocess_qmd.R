@@ -24,8 +24,13 @@ preprocess_qmd <- function(file_path, base_family = getOption("thekidsbiostats.f
     options(thekidsbiostats.font = base_family)
   }
 
-  # Register the font using sysfonts
-  sysfonts::font_add_google(name = base_family, family = base_family)
+  # Register the font: Barlow uses the local install (downloaded once if missing),
+  # other families are fetched from Google Fonts
+  if (base_family == "Barlow") {
+    barlow_sysfont()
+  } else {
+    sysfonts::font_add_google(name = base_family, family = base_family)
+  }
   showtext::showtext_auto()
 
   google_fonts_link <- paste0("https://fonts.googleapis.com/css2?family=", gsub(" ", "+", base_family), "&display=swap")
