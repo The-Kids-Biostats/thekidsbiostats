@@ -79,8 +79,8 @@ thekids_palettes$sequential$primary
 #>         rgb(x[, 1L], x[, 2L], x[, 3L], x[, 4L], maxColorValue = 255)
 #>     else rgb(x[, 1L], x[, 2L], x[, 3L], maxColorValue = 255)
 #> }
-#> <bytecode: 0x5a3099ab35b0>
-#> <environment: 0x5a3099aa5d90>
+#> <bytecode: 0x5b03487ae8c8>
+#> <environment: 0x5b034879e490>
 thekids_palettes$sequential$midnightblue
 #> function (n) 
 #> {
@@ -89,8 +89,8 @@ thekids_palettes$sequential$midnightblue
 #>         rgb(x[, 1L], x[, 2L], x[, 3L], x[, 4L], maxColorValue = 255)
 #>     else rgb(x[, 1L], x[, 2L], x[, 3L], maxColorValue = 255)
 #> }
-#> <bytecode: 0x5a3099b84878>
-#> <environment: 0x5a3099b74ed0>
+#> <bytecode: 0x5b034887fbc8>
+#> <environment: 0x5b034886c7d0>
 thekids_palettes$diverging$saffron2teal
 #> function (n) 
 #> {
@@ -99,6 +99,6 @@ thekids_palettes$diverging$saffron2teal
 #>         rgb(x[, 1L], x[, 2L], x[, 3L], x[, 4L], maxColorValue = 255)
 #>     else rgb(x[, 1L], x[, 2L], x[, 3L], maxColorValue = 255)
 #> }
-#> <bytecode: 0x5a3099bb53e8>
-#> <environment: 0x5a3099ba59d0>
+#> <bytecode: 0x5b03488b0700>
+#> <environment: 0x5b03488a0ce8>
 ```

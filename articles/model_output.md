@@ -205,7 +205,7 @@ mod_bwt$model %>%
 
 [TABLE]
 
-Predicted values of bwt {#tinytable_m5yj835h74o0jsxom6jh .table
+Predicted values of bwt {#tinytable_cpdy0v18gxvvxioea7pv .table
 .tinytable style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
