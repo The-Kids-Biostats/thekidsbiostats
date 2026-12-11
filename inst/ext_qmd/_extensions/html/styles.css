@@ -17,23 +17,30 @@ body {
   font-family: 'Barlow', Arial, sans-serif;
 }
 
+
 .quarto-title-block .quarto-title-banner {
   background-image: url('thekids.png');
   background-size: 200px auto;           /* Fixed logo width */
   background-repeat: no-repeat;
-  background-position: 20px center;      /* Pull logo away from left edge */
-  padding-left: 240px;                   /* Reserve space for logo + margin */
+  background-position: 1.5rem center;    /* Logo inset to match top/bottom padding */
+  background-origin: content-box;
+  padding-left: 0;                       /* No offset: title aligns with metadata */
   padding-top: 1.5rem;                   /* More space above */
   padding-bottom: 1.5rem;                /* More space below */
   min-height: 160px;                     /* Adjust as needed */
-  display: flex;                         /* Align text */
-  align-items: center;
-  justify-content: flex-start;
   box-sizing: border-box;
 }
 
-/* Fix for small screens */
-@media (max-width: 600px) {
+/* Medium screens: the grid column starts closer to the logo, so shrink it */
+@media (max-width: 991px) {
+  .quarto-title-block .quarto-title-banner {
+    background-size: 140px auto;
+  }
+}
+
+/* Fix for small screens (Quarto collapses its grid below ~768px, so the logo
+   would overlap the title) */
+@media (max-width: 767px) {
   .quarto-title-block .quarto-title-banner {
     background-image: none;
     padding: 1rem;
