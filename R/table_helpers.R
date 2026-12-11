@@ -75,9 +75,9 @@ table_theme <- function(x,
 #' @noRd
 table_zebra <- function(x, colour, highlight_colour, background_colour) {
   table_theme(x,
-              header_bg = c("odd" = colour, 
+              header_bg = c("odd" = colour,
                             "even" = "transparent"),
-              footer_bg = c("odd" = "transparent", 
+              footer_bg = c("odd" = "transparent",
                             "even" = "transparent"),
               body_bg   = c("even" = highlight_colour,
                             "odd" = background_colour))
@@ -118,11 +118,11 @@ table_highlight <- function(x, colour, highlight, highlight_colour, background_c
   }
 
   table_theme(x,
-              header_bg = c("odd" = colour, 
+              header_bg = c("odd" = colour,
                             "even" = "transparent"),
-              footer_bg = c("odd" = "transparent", 
+              footer_bg = c("odd" = "transparent",
                             "even" = "transparent"),
-              body_bg   = c("highlight" = highlight_colour, 
+              body_bg   = c("highlight" = highlight_colour,
                             "other" = background_colour),
               highlight = highlight)
 }
@@ -140,18 +140,18 @@ table_highlight <- function(x, colour, highlight, highlight_colour, background_c
 #' @noRd
 table_non_zebra <- function(x, colour, background_colour) {
   table_theme(x,
-              header_bg = c("odd" = colour, 
+              header_bg = c("odd" = colour,
                             "even" = "transparent"),
-              footer_bg = c("odd" = "transparent", 
+              footer_bg = c("odd" = "transparent",
                             "even" = "transparent"),
-              body_bg   = c("odd" = background_colour, 
+              body_bg   = c("odd" = background_colour,
                             "even" = background_colour))
 }
 
 
 #' Coerce various table types to a flextable
 #'
-#' Converts gtsummary, gt_tbl, or data.frame objects into a flextable.
+#' Converts gtsummary, gt_tbl, tinytable, knitr kable, or data.frame objects into a flextable.
 #'
 #' @param x A table-like object
 #'
@@ -164,6 +164,13 @@ table_coerce <- function(x, date_fix) {
     table_out <- x %>%
       date_format(date_fix = date_fix) %>%
       gtsummary::as_flex_table()
+  } else if(any(class(x) %in% c("tinytable"))){
+    table_out <- x %>%
+      save_tt("html") %>%
+      read_html() %>%
+      html_table() %>%
+      pluck(1) %>%
+      flextable::flextable()
   } else if(any(class(x) %in% c("gt_tbl"))){
     table_out <- x %>%
       data.frame %>%
@@ -307,7 +314,7 @@ check_font_family <- function(font_family, fallback_family) {
 #' @return An rgb hex code
 #' @noRd
 colour_to_hex <- function(colour) {
-  
+
   if (is.null(colour)) colour <- 'transparent'
   colour <- as.character(colour)
 
@@ -318,26 +325,26 @@ colour_to_hex <- function(colour) {
   tryCatch({
     rgb_matrix <- grDevices::col2rgb(colour)  # returns 3 x n matrix
     hex_code <- grDevices::rgb(
-      rgb_matrix[1, ], 
-      rgb_matrix[2, ], 
-      rgb_matrix[3, ], 
+      rgb_matrix[1, ],
+      rgb_matrix[2, ],
+      rgb_matrix[3, ],
       maxColorValue = 255
     )
   }, error = function(e) {
     stop(
-      sprintf("Invalid colour value: '%s'.\nPlease provide a valid colour name, hex code or choose from the following:\n %s", 
-      colour, paste(shQuote(tolower(names(thekidsbiostats::thekids_palettes$primary))), collapse = ", ")),
+      sprintf("Invalid colour value: '%s'.\nPlease provide a valid colour name, hex code or choose from the following:\n %s",
+              colour, paste(shQuote(tolower(names(thekidsbiostats::thekids_palettes$primary))), collapse = ", ")),
       call. = FALSE
     )
   })
-  
+
   return(hex_code)
 }
 
 
 #' Determines if text colour should be light or dark.
 #'
-#' Based on the relative luminance of the background colour, returns either 
+#' Based on the relative luminance of the background colour, returns either
 #' white or black as the most appropriate text colour.
 #'
 #' @param bg Character or Hex code representing the background colour
