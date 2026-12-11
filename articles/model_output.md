@@ -80,6 +80,7 @@ code below:
 
 mod_bwt <- dat_bwt %>% 
   thekids_model(y = "bwt", x = "smoke", formula = "age + ht")
+#> Barlow installed. Restart R to use it in all plots and tables.
 ```
 
 In this, we have passed (*piped*: `%>%`) the data into the first
@@ -114,10 +115,6 @@ by the primary exposure variable (maternal smoking status in pregnancy).
 mod_bwt$mod_desc %>% 
   thekids_table(colour = "DarkTeal",
                 padding.left = 10, padding.right = 10)
-#> Warning in check_font_family(font_family = font_family, fallback_family =
-#> fallback_font_family): Font 'Barlow' not found; falling back to 'sans'.
-#> Warning in check_font_family(font_family = font_family, fallback_family =
-#> fallback_font_family): Font 'Barlow' not found; falling back to 'sans'.
 ```
 
 [TABLE]
@@ -167,10 +164,6 @@ p-values associated with each variable in the model.
 mod_bwt$mod_output %>% 
   thekids_table(colour = "DarkTeal",
                 padding.left = 10, padding.right = 10)
-#> Warning in check_font_family(font_family = font_family, fallback_family =
-#> fallback_font_family): Font 'Barlow' not found; falling back to 'sans'.
-#> Warning in check_font_family(font_family = font_family, fallback_family =
-#> fallback_font_family): Font 'Barlow' not found; falling back to 'sans'.
 ```
 
 | Characteristic                         | Beta                       | p-value |
@@ -212,7 +205,7 @@ mod_bwt$model %>%
 
 [TABLE]
 
-Predicted values of bwt {#tinytable_7e6e09iukghhtg4pjjod .table
+Predicted values of bwt {#tinytable_u12tcug67awzeiue7rh0 .table
 .tinytable style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 

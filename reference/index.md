@@ -28,6 +28,9 @@
   : Insert Margin Block at Cursor
 - [`insert_model_tabset()`](https://the-kids-biostats.github.io/thekidsbiostats/reference/insert_model_tabset.md)
   : RStudio Addin: Insert child Quarto tabset for model output
+- [`install_barlow()`](https://the-kids-biostats.github.io/thekidsbiostats/reference/install_barlow.md)
+  [`barlow_available()`](https://the-kids-biostats.github.io/thekidsbiostats/reference/install_barlow.md)
+  : Barlow font helpers
 - [`layout_params`](https://the-kids-biostats.github.io/thekidsbiostats/reference/layout_params.md)
   : Image Size Parameters for Save Function
 - [`make_column_dict()`](https://the-kids-biostats.github.io/thekidsbiostats/reference/make_column_dict.md)

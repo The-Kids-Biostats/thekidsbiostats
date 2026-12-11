@@ -121,11 +121,11 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#>  [1] thekidsbiostats_1.10.3 extrafont_0.20         flextable_0.10.5      
-#>  [4] gtsummary_2.7.0        lubridate_1.9.5        forcats_1.0.1         
-#>  [7] stringr_1.6.0          dplyr_1.2.1            purrr_1.2.2           
-#> [10] readr_2.2.0            tidyr_1.3.2            tibble_3.3.1          
-#> [13] ggplot2_4.0.5          tidyverse_2.0.0       
+#>  [1] thekidsbiostats_1.10.3 flextable_0.10.5       gtsummary_2.7.0       
+#>  [4] lubridate_1.9.5        forcats_1.0.1          stringr_1.6.0         
+#>  [7] dplyr_1.2.1            purrr_1.2.2            readr_2.2.0           
+#> [10] tidyr_1.3.2            tibble_3.3.1           ggplot2_4.0.5         
+#> [13] tidyverse_2.0.0       
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] gtable_0.3.6            xfun_0.63               bslib_0.12.0           
@@ -136,19 +136,18 @@ sessionInfo()
 #> [16] compiler_4.6.2          farver_2.1.2            textshaping_1.1.0      
 #> [19] httpuv_1.6.17           fontquiver_0.2.1        fontLiberation_0.1.0   
 #> [22] htmltools_0.5.9         sass_0.5.0              yaml_2.3.12            
-#> [25] Rttf2pt1_1.3.14         extrafontdb_1.1         pillar_1.11.1          
-#> [28] pkgdown_2.2.1           later_1.4.8             jquerylib_0.1.4        
-#> [31] openssl_3.0.0           cachem_1.1.0            mime_0.13              
-#> [34] fontBitstreamVera_0.1.1 tidyselect_1.2.1        zip_3.0.2              
-#> [37] digest_0.6.39           stringi_1.8.9           fastmap_1.2.0          
-#> [40] grid_4.6.2              cli_3.6.6               magrittr_2.0.5         
-#> [43] patchwork_1.3.2         withr_3.0.3             gdtools_0.6.0          
-#> [46] scales_1.4.0            promises_1.5.0          timechange_0.4.0       
-#> [49] rmarkdown_2.32          officer_0.7.9           otel_0.3.0             
-#> [52] askpass_1.2.1           ragg_1.6.0              hms_1.1.4              
-#> [55] shiny_1.16.0            evaluate_1.0.5          knitr_1.52             
-#> [58] rlang_1.3.0             Rcpp_1.1.2              xtable_1.8-8           
-#> [61] glue_1.8.1              xml2_1.6.0              rstudioapi_0.19.0      
-#> [64] jsonlite_2.0.0          R6_2.6.1                systemfonts_1.3.6      
-#> [67] fs_2.1.0                shinyFiles_0.9.4
+#> [25] pillar_1.11.1           pkgdown_2.2.1           later_1.4.8            
+#> [28] jquerylib_0.1.4         openssl_3.0.0           cachem_1.1.0           
+#> [31] mime_0.13               fontBitstreamVera_0.1.1 tidyselect_1.2.1       
+#> [34] zip_3.0.2               digest_0.6.39           stringi_1.8.9          
+#> [37] fastmap_1.2.0           grid_4.6.2              cli_3.6.6              
+#> [40] magrittr_2.0.5          patchwork_1.3.2         withr_3.0.3            
+#> [43] gdtools_0.6.0           scales_1.4.0            promises_1.5.0         
+#> [46] timechange_0.4.0        rmarkdown_2.32          officer_0.7.9          
+#> [49] otel_0.3.0              askpass_1.2.1           ragg_1.6.0             
+#> [52] hms_1.1.4               shiny_1.16.0            evaluate_1.0.5         
+#> [55] knitr_1.52              rlang_1.3.0             Rcpp_1.1.2             
+#> [58] xtable_1.8-8            glue_1.8.1              xml2_1.6.0             
+#> [61] rstudioapi_0.19.0       jsonlite_2.0.0          R6_2.6.1               
+#> [64] systemfonts_1.3.6       fs_2.1.0                shinyFiles_0.9.4
 ```
