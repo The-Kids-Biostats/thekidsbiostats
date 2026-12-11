@@ -238,3 +238,109 @@ test_that("zebra = TRUE applies zebra theme defaults", {
   res <- thekids_table(head(mtcars), zebra = TRUE, colour = "Saffron")
   expect_s3_class(res, "flextable")
 })
+
+test_that("padding_left shifts gtsummary indentation rather than flattening it", {
+  tbl <- mtcars |> dplyr::select(mpg, cyl) |> gtsummary::tbl_summary()
+  label_pad <- function(ft) {
+    pars <- flextable::information_data_paragraph(ft)
+    first_col <- levels(pars$.col_id)[1]
+    pars$padding.left[pars$.part == "body" & pars$.col_id == first_col]
+  }
+
+  pad_default <- label_pad(thekids_table(tbl))  # default left padding is 10
+  pad_25      <- label_pad(thekids_table(tbl, padding_left = 25))
+
+  expect_equal(pad_25 - pad_default, rep(25 - 10, length(pad_default)))
+  expect_gt(max(pad_25), min(pad_25))  # level rows still indented
+})
+
+test_that("padding_header sets header top/bottom, overriding gtsummary's fixed 2", {
+  tbl <- mtcars |> dplyr::select(mpg, cyl) |> gtsummary::tbl_summary()
+  hdr <- function(ft) {
+    pars <- flextable::information_data_paragraph(ft)
+    pars[pars$.part == "header", ]
+  }
+
+  h_default <- hdr(thekids_table(tbl))
+  expect_true(all(h_default$padding.top == 5))
+  expect_true(all(h_default$padding.bottom == 5))
+
+  h_one <- hdr(thekids_table(tbl, padding_header = 8))
+  expect_true(all(h_one$padding.top == 8))
+  expect_true(all(h_one$padding.bottom == 8))
+
+  h_two <- hdr(thekids_table(tbl, padding_header = c(3, 6)))
+  expect_true(all(h_two$padding.top == 3))
+  expect_true(all(h_two$padding.bottom == 6))
+})
+
+test_that("invalid padding_header errors", {
+  expect_error(thekids_table(head(mtcars), padding_header = c(1, 2, 3)),
+               "`padding_header` must be")
+  expect_error(thekids_table(head(mtcars), padding_header = -1),
+               "`padding_header` must be")
+})
+
+test_that("padding accepts CSS-style vectors", {
+  pars <- flextable::information_data_paragraph(
+    thekids_table(head(mtcars, 3), padding = c(1, 2, 3, 4))
+  )
+  body <- pars[pars$.part == "body", ]
+  expect_true(all(body$padding.top == 1))
+  expect_true(all(body$padding.bottom == 3))
+  # left/right apply to every part, so the header lines up with the body
+  expect_true(all(pars$padding.right == 2))
+  expect_true(all(pars$padding.left == 4))
+})
+
+test_that("multi-value padding with a side-specific value errors", {
+  expect_error(
+    thekids_table(head(mtcars), padding = c(0, 10), padding_left = 5),
+    "already sets every side"
+  )
+})
+
+test_that("dotted padding names are aliased", {
+  df <- head(mtcars, 3)
+  pad <- function(ft) {
+    flextable::information_data_paragraph(ft)[, c(".part", "padding.top", "padding.right",
+                                                  "padding.bottom", "padding.left")]
+  }
+  dotted <- pad(thekids_table(df, padding.left = 12, padding.top = 1, padding.header = 7))
+  snake  <- pad(thekids_table(df, padding_left = 12, padding_top = 1, padding_header = 7))
+
+  expect_equal(dotted, snake)
+  expect_true(all(dotted$padding.left == 12))
+  expect_true(all(dotted$padding.top[dotted$.part == "body"] == 1))
+  expect_true(all(dotted$padding.top[dotted$.part == "header"] == 7))
+})
+
+test_that("default padding: 2 top/bottom in the body, 5 in the header, 10 left/right", {
+  pars <- flextable::information_data_paragraph(thekids_table(head(mtcars, 3)))
+  body <- pars[pars$.part != "header", ]
+  hdr  <- pars[pars$.part == "header", ]
+  expect_true(all(body$padding.top == 2))
+  expect_true(all(body$padding.bottom == 2))
+  expect_true(all(hdr$padding.top == 5))
+  expect_true(all(hdr$padding.bottom == 5))
+  expect_true(all(pars$padding.left == 10))
+  expect_true(all(pars$padding.right == 10))
+})
+
+test_that("side-specific padding works with the default padding", {
+  pars <- flextable::information_data_paragraph(
+    thekids_table(head(mtcars, 3), padding_left = 4, padding.right = 8, padding_top = 1)
+  )
+  body <- pars[pars$.part != "header", ]
+  hdr  <- pars[pars$.part == "header", ]
+  expect_true(all(pars$padding.left == 4))
+  expect_true(all(pars$padding.right == 8))
+  expect_true(all(body$padding.top == 1))
+  expect_true(all(body$padding.bottom == 2))
+  expect_true(all(hdr$padding.top == 5))  # header keeps padding_header
+})
+
+test_that("default line spacing is 1", {
+  pars <- flextable::information_data_paragraph(thekids_table(head(mtcars, 3)))
+  expect_true(all(pars$line_spacing == 1))
+})

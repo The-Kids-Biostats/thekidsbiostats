@@ -272,3 +272,62 @@ test_that("get_num_body_rows works with knitr_kable (html)", {
   out <- get_num_body_rows(kb)
   expect_equal(out, 10)
 })
+
+test_that("resolve_padding follows CSS shorthand", {
+  sides <- function(...) unlist(resolve_padding(...))
+  expect_equal(sides(5),               c(top = 5, right = 5,  bottom = 5, left = 5))
+  expect_equal(sides(c(0, 10)),        c(top = 0, right = 10, bottom = 0, left = 10))
+  expect_equal(sides(c(0, 10, 4)),     c(top = 0, right = 10, bottom = 4, left = 10))
+  expect_equal(sides(c(0, 10, 0, 15)), c(top = 0, right = 10, bottom = 0, left = 15))
+  expect_equal(sides(2.5, left = 15)[["left"]], 15)
+  expect_equal(sides(2.5, left = 15)[["top"]], 2.5)
+})
+
+test_that("resolve_padding errors on conflicts and invalid values", {
+  expect_error(resolve_padding(c(0, 10, 0, 15), left = 5), "already sets every side")
+  expect_error(resolve_padding(1:5), "1 to 4 non-negative numbers")
+  expect_error(resolve_padding(-1), "1 to 4 non-negative numbers")
+  expect_error(resolve_padding("5"), "1 to 4 non-negative numbers")
+  expect_error(resolve_padding(2.5, left = c(1, 2)), "`padding_left` must be a single")
+  expect_error(resolve_padding(2.5, top = -1), "`padding_top` must be a single")
+})
+
+test_that("resolve_padding lets side values override a multi-value default", {
+  sides <- unlist(resolve_padding(c(0, 2.5), left = 15, supplied = FALSE))
+  expect_equal(sides, c(top = 0, right = 2.5, bottom = 0, left = 15))
+})
+
+test_that("shift_padding_left adds to every cell and keeps relative offsets", {
+  ft <- flextable::flextable(data.frame(a = 1:3, b = 4:6))
+  ft <- flextable::padding(ft, padding.left = 0, part = "all")
+  ft <- flextable::padding(ft, i = 2, j = 1, padding.left = 15)
+
+  pars <- flextable::information_data_paragraph(shift_padding_left(ft, 10))
+  body_a <- pars$padding.left[pars$.part == "body" & pars$.col_id == "a"]
+
+  expect_equal(body_a, c(10, 25, 10))
+  expect_true(all(pars$padding.left[pars$.part == "header"] == 10))
+})
+
+test_that("resolve_header_padding takes one value or c(top, bottom)", {
+  expect_equal(resolve_header_padding(5), list(top = 5, bottom = 5))
+  expect_equal(resolve_header_padding(c(3, 6)), list(top = 3, bottom = 6))
+  expect_error(resolve_header_padding(1:3), "`padding_header` must be")
+  expect_error(resolve_header_padding(-1), "`padding_header` must be")
+  expect_error(resolve_header_padding(NA_real_), "`padding_header` must be")
+})
+
+test_that("apply_padding sets header top/bottom separately from the body", {
+  ft <- flextable::flextable(data.frame(a = 1:3, b = 4:6))
+  ft <- flextable::padding(ft, padding = 0, part = "all")
+  out <- apply_padding(ft,
+                       pads   = list(top = 2, right = 10, bottom = 2, left = 10),
+                       header = list(top = 5, bottom = 6))
+  pars <- flextable::information_data_paragraph(out)
+  body <- pars[pars$.part == "body", ]
+  hdr  <- pars[pars$.part == "header", ]
+
+  expect_true(all(body$padding.top == 2) && all(body$padding.bottom == 2))
+  expect_true(all(hdr$padding.top == 5) && all(hdr$padding.bottom == 6))
+  expect_true(all(pars$padding.left == 10) && all(pars$padding.right == 10))
+})
