@@ -14,9 +14,10 @@ knitr::opts_chunk$set(
   fig.align = "center",
   fig.width = 6
 )
+
 ```
 
-# Overview
+## Overview
 
 Using functions that automatically apply a set of formatting options to plots and tables saves time, allowing us to focus on the analysis and interpretation. Code will also look much cleaner when those ~10 repeated lines of ggplot for each plot are automated away. Importantly, these functions also ensure a polished and consistent appearance across our team, so that outputs look the same irrespective of who generated it.
 
@@ -26,61 +27,76 @@ library(thekidsbiostats)
 
 All theming functions host a variety of other options that can further tweak the overall look of plots and tables (including colours).
 
-## The Kids Colours
-Colours, consistent with "The Kids" brand guidelines, can be accessed directly via `thekidsbiostats::thekids_colours`:
+### The Kids Colours
+Colours, consistent with "The Kids" brand guidelines, can be accessed directly via `thekids_colours` list:
 
-```{r echo=F, message=F}
-thekidsbiostats::thekids_colours
+```{r echo=F}
 
-bind_rows(thekids_palettes, .id = "Category") %>%
-  filter(Category != "typography") %>% 
-  pivot_longer(-Category, names_to = "Color", values_to = "Hex") %>%
-  drop_na() %>%  # Remove NA rows
-  mutate(
-    Category = factor(Category, levels = c("primary", "tint50", "tint10")),
-    Color = factor(Color, levels = rev(names(thekids_palettes$primary))) # Maintain row order
-  ) %>% 
-  ggplot(aes(x = Category, y = Color, fill = Hex)) +
-  geom_tile(width = 0.45, height = 0.9) +  # Reduce width more than height to increase horizontal spacing
-  labs(x = NULL, y = NULL, title = "The Kids Palette") +
-  thekids_theme(base_size = 14) +
-  scale_fill_identity() +  # Use exact hex colours
-  scale_x_discrete(position = "top") +
-  theme(
-    axis.text.x = element_text(face = "bold"),  # Bold column headers
-    axis.text.y = element_text(face = "bold"),  # Bold row labels
-    panel.grid = element_blank(),  # Remove grid lines
-    axis.ticks = element_blank(),  # Remove axis ticks
-    legend.position = "none"
-  ) +
-  coord_fixed(ratio = 0.5)  # Increase ratio to add more horizontal space
+base_colours <- names(thekids_palettes$primary)
+
+# Build a tibble with ColourFamily as rows and Palettes as columns
+df_colours <- tibble(
+  Colour = base_colours,
+  Primary = sapply(base_colours, function(x) grep(paste0("^", tolower(x), "$"), names(thekids_colours), value = TRUE)),
+  `50%`   = sapply(base_colours, function(x) grep(paste0("^", tolower(x), "_50$"), names(thekids_colours), value = TRUE)),
+  `10%`   = sapply(base_colours, function(x) grep(paste0("^", tolower(x), "_10$"), names(thekids_colours), value = TRUE))
+)
+
+df_colours |> 
+  flextable::flextable() |> 
+  align(part='all', j=2:4, align='center') |> 
+  padding(part='all', j = 1,  padding.left=6, padding.right = 20) |> 
+  padding(part='all', j = 2:4,  padding.left=8, padding.right = 12) |> 
+  font(j=2:4, fontname = "Courier New", part = "body") |> 
+  bold(part='header', bold=TRUE) |> 
+  vline(j=1) |> 
+  fontsize(part='header', size=12)
+  
 ```
+
+<br>
+
+The colours can be visualised with the `thekids_showpalette()` function, i.e.
+
+```{r echo=T}
+#| fig.height: 9
+#| fig.width: 5
+
+thekids_showpalette()
+```
+
+
 <br><br>
 
-# Example Usage
+## Example Usage
 
-## `> thekids_theme`
+### `> The Kids theming functions`
 
-The `thekids_theme` function applies consistent theming to ggplot2 visualisations. It uses a clean, minimal aesthetic with fonts and colours that align with "The Kids" branding. Here’s an example of a plot before-and-after theming:
+The `thekids_theme`, `scale_colour_thekids` and `scale_fill_thekids` functions are useful to apply consistent theming to `ggplot2` visualisations. These use a clean, minimal aesthetic with fonts that align with "The Kids" branding. Here’s an example of a plot before-and-after theming:
 
 ```{r echo=TRUE}
-ggplot(mtcars, 
-       aes(x = mpg, y = wt, col = factor(cyl))) +
+ggplot(mtcars, aes(x = mpg, y = wt, colour = factor(cyl))) +
   geom_point(size = 3) +
-  labs(x = "Miles per Gallon", y = "Weight", col = "Cylinders")
+  labs(x = "Miles per Gallon", y = "Weight", colour = "Cylinders")
+
 ```
 
-```{r}
-ggplot(mtcars, 
-       aes(x = mpg, y = wt, col = factor(cyl))) +
+<br><br>
+
+```{r echo=TRUE}
+ggplot(mtcars, aes(x = mpg, y = wt, colour = factor(cyl))) +
   geom_point(size = 3) +
-  labs(x = "Miles per Gallon", y = "Weight", col = "Cylinders") +
-  thekids_theme()
+  labs(x = "Miles per Gallon", y = "Weight", colour = "Cylinders") +
+  thekids_theme() +
+  scale_colour_thekids()
+
 ```
+
 <br>
-Miles better! And as simple as just adding one line of code: `thekids_theme()`.
 
-## `> thekids_table`
+*Miles* better! And as simple as just adding these lines of code: `thekids_theme() + scale_colour_thekids()`.
+
+### `> thekids_table`
 
 `thekids_table` produces tables styled with The Kids branding and is powered by the [flextable](https://cran.r-project.org/web/packages/flextable/index.html) package. By default, this function applies the Barlow font, compact formatting (our preference!), and zebra-striping for readability. Note that these can all be altered/disabled via parameters (see `?thekids_table` documentation).
 
@@ -94,18 +110,77 @@ Now, applying `thekids_table` transforms it into a clean, visually appealing for
 
 ```{r echo=TRUE}
 head(mtcars, 5) %>%
-  thekids_table(colour = "Saffron", font.size = 10)
+  thekids_table(colour = "saffron", fontsize = 10)
+
 ```
 
-This outputs a compact, zebra-striped table ready to be added to any Word or HTML reports.
+### Table Highlighting
 
-The `padding` and `striped` options can be changed if we would prefer more space and to lose the stripes:
+The `highlight` and `zebra` arguments are useful for highlighting rows within a table.
+
+<br>
+
+#### > `highlight`
+
+Set the specific rows to highlight by passing a vector of indices to `highlight`:
 
 ```{r echo=TRUE}
-head(mtcars, 5) %>%
-  thekids_table(colour = "Saffron", 
-                font.size = 10, 
-                padding = 4, 
-                striped = F)
+head(mtcars, 6) %>%
+  thekids_table(colour = "saffron", highlight = c(2, 5))
+
 ```
 
+<br>
+
+By default, the colour used for highlighting is defined as a 50% lighter tinted version of the colour given to the header. This can be changed by providing a named colour (including any The Kids colours) or hex code to the `highlight_colour` argument.
+
+```{r echo=TRUE}
+head(mtcars, 6) %>%
+  thekids_table(
+    colour = "teal", 
+    highlight = c(2, 5), highlight_colour = 'lightblue'
+  )
+
+```
+
+<br>
+
+#### > `zebra`
+
+If `zebra = TRUE`, then every other row will be highlighted.
+
+```{r echo=TRUE}
+head(mtcars, 6) %>%
+  thekids_table(
+    colour = "azureblue", 
+    zebra = TRUE
+  )
+
+```
+
+<br>
+
+If instead you want the highlighted rows to alternate in chunks of two or more rows, then an integer can be supplied to `zebra` indicating the row chunk size.
+
+```{r echo=TRUE}
+head(mtcars, 6) %>%
+  thekids_table(
+    colour = "azureblue", 
+    zebra = 2
+  )
+
+```
+
+<br>
+
+... and if you want to reverse the ordering such that the first rows initiate the highlighting pattern, a negative sign can be added to the `zebra` value. For example, `zebra=-1` reverses the result of `zebra=1` (or equivalently `zebra=TRUE`)
+
+```{r echo=TRUE}
+
+head(mtcars, 6) %>%
+  thekids_table(
+    colour = "azureblue", 
+    zebra = -2
+  )
+
+```

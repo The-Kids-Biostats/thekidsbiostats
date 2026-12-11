@@ -1,6 +1,6 @@
 Package: thekidsbiostats
 Title: Report Templates and general use functions - The Kids Research Institute Australia, Biostatistics Team
-Version: 1.8.0
+Version: 1.10.2
 Authors@R: c(person("Matt", "Cooper", email = "Matt.Cooper@thekids.org.au", role = c("aut", "cre")),
              person("Zac", "Dempsey", email = "Zac.Dempsey@thekids.org.au", role = c("aut")),
              person("Wesley", "Billingham", email = "Wesley.Billingham@thekids.org.au", role = c("aut")),
@@ -12,7 +12,7 @@ Description: This package includes RMarkdown and ioslides templates that incorpo
     that will automatically reproduce The Kids style in R graphics. A
     number of helper functions and data-sets are also available. Currently, this is
     in transition from previous branding to new branding, with added functionality.
-Date: 2026-02-06
+Date: 2026-12-11
 License: MIT + file LICENSE
 LazyData: true
 Depends:
@@ -29,6 +29,7 @@ Imports:
     janitor (>= 2.1.0),
     labelled (>= 2.8.0),
     later,
+    lifecycle,
     lubridate (>= 1.7.9),
     magrittr (>= 2.0.1),
     MASS,
@@ -45,6 +46,7 @@ Imports:
     shinyTree (>= 0.3),
     showtext (>= 0.9),
     stringr (>= 1.4.0),
+    svDialogs,
     sysfonts (>= 0.8),
     systemfonts (>= 1.2),
     tidyverse (>= 2.0.0),
@@ -74,16 +76,18 @@ Suggests:
     repmis (>= 0.5),
     rmarkdown,
     rvest (>= 1.0.0),
+    tcltk,
     testthat (>= 3.0.0),
     tinytable (>= 0.8),
+    vdiffr,
     withr (>= 2.4.2),
     XML (>= 3.99-0.3),
     spelling
 VignetteBuilder: knitr
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Config/testthat/edition: 3
 URL: https://github.com/the-kids-biostats/thekidsbiostats, https://the-kids-biostats.github.io/thekidsbiostats/
 BugReports: https://github.com/the-kids-biostats/thekidsbiostats/issues
 Language: en-GB
+Config/roxygen2/version: 8.1.2
