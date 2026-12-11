@@ -1,6 +1,4 @@
-/* Code-tools menu: it sits inside the title banner, so Quarto's banner link
-   colour (.quarto-title-banner a, near-white) turns its items white on white.
-   Restore the normal dropdown text colours. */
+/* Code-tools dropdown */
 .quarto-title-banner .dropdown-menu .dropdown-item {
   color: var(--bs-dropdown-link-color);
 }
@@ -10,29 +8,124 @@
   color: var(--bs-dropdown-link-hover-color);
 }
 
-/* Set Barlow in places where the YAML setting is not reaching */
-/* and establish Arial as the fall back as opposed to Times */
-
 body {
   font-family: 'Barlow', Arial, sans-serif;
 }
 
+/* The Kids title banner */
 .quarto-title-block .quarto-title-banner {
   background-image: url('thekids.png');
-  background-size: 200px auto;           /* Fixed logo width */
+  background-size: 200px auto;
   background-repeat: no-repeat;
-  background-position: 20px center;      /* Pull logo away from left edge */
-  padding-left: 240px;                   /* Reserve space for logo + margin */
-  padding-top: 1.5rem;                   /* More space above */
-  padding-bottom: 1.5rem;                /* More space below */
-  min-height: 160px;                     /* Adjust as needed */
-  display: flex;                         /* Align text */
+  background-position: 20px center;
+  padding: 1.5rem 0 1.5rem 240px;
+  min-height: 160px;
+  display: flex;
   align-items: center;
   justify-content: flex-start;
   box-sizing: border-box;
 }
 
-/* Fix for small screens */
+/* Two rows of report metadata beneath the banner */
+.quarto-title-meta-container > .quarto-title-meta.report-title-meta {
+  display: grid !important;
+  flex: 1 1 100%;
+  min-width: 0;
+  width: 100%;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "author stage"
+    "affiliation published";
+  gap: 1rem 2rem;
+  align-items: start;
+}
+
+.report-title-meta > .report-meta-author {
+  grid-area: author;
+}
+
+.report-title-meta > .report-meta-affiliation {
+  grid-area: affiliation;
+}
+
+.report-title-meta > .report-meta-stage {
+  grid-area: stage;
+}
+
+.report-title-meta > .report-meta-published {
+  grid-area: published;
+}
+
+.report-title-meta > .report-meta-modified,
+.report-title-meta > .report-meta-doi {
+  grid-column: 2;
+}
+
+.report-title-meta > :is(.report-meta-stage, .report-meta-published, .report-meta-modified, .report-meta-doi) {
+  text-align: right;
+}
+
+.report-title-meta > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.report-title-meta .quarto-title-meta-heading {
+  margin: 0 0 0.25rem;
+  font-size: 0.8em;
+  font-weight: 400;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.report-title-meta .quarto-title-meta-contents > p {
+  margin: 0;
+}
+
+/* Also arrange reports using the older grouped title-block markup. */
+.quarto-title-meta-container:not(:has(.report-title-meta)):has(.quarto-title-meta p.stage) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem 2rem;
+}
+
+.quarto-title-meta-container:not(:has(.report-title-meta)):has(.quarto-title-meta p.stage)
+  > :is(.quarto-title-meta-author, .quarto-title-meta) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.quarto-title-meta-container:not(:has(.report-title-meta)):has(.quarto-title-meta p.stage)
+  > .quarto-title-meta-author {
+  grid-column: 1;
+}
+
+.quarto-title-meta-container:not(:has(.report-title-meta)):has(.quarto-title-meta p.stage)
+  > .quarto-title-meta-author > .quarto-title-meta-heading:nth-child(2) {
+  grid-row: 3;
+}
+
+.quarto-title-meta-container:not(:has(.report-title-meta)):has(.quarto-title-meta p.stage)
+  > .quarto-title-meta-author > .quarto-title-meta-contents:has(p.author) {
+  grid-row: 2;
+}
+
+.quarto-title-meta-container:not(:has(.report-title-meta)):has(.quarto-title-meta p.stage)
+  > .quarto-title-meta {
+  grid-column: 2;
+  text-align: right;
+}
+
+.quarto-title-meta-container:not(:has(.report-title-meta))
+  > .quarto-title-meta > div:has(p.stage) {
+  grid-row: 1;
+}
+
+.quarto-title-meta-container:not(:has(.report-title-meta)):has(.quarto-title-meta p.stage)
+  > .quarto-title-meta > div:has(p.date) {
+  grid-row: 2;
+}
+
 @media (max-width: 600px) {
   .quarto-title-block .quarto-title-banner {
     background-image: none;
@@ -40,69 +133,64 @@ body {
     min-height: auto;
     display: block;
   }
+
+  .quarto-title-meta-container > .quarto-title-meta.report-title-meta {
+    column-gap: 1rem;
+  }
 }
 
-/* Set fallback font */
-body {
-  font-family: 'Barlow', Arial, sans-serif;
-}
-
-/* Note Callout (Azure Blue) */
+/* Callouts */
 .callout-note {
-    background-color: #ecf1f6 !important; /* Azure Blue tint10 */
-    border-left: 6px solid #426EA8 !important; /* Azure Blue primary */
+  background-color: #ecf1f6 !important;
+  border-left: 6px solid #426EA8 !important;
 }
 
 .callout-note .callout-header {
-    background-color: #a1b7d4 !important; /* Azure Blue tint50 */
-    color: black !important; /* Text color for contrast */
+  background-color: #a1b7d4 !important;
+  color: black !important;
 }
 
-/* Tip Callout (Teal) */
 .callout-tip {
-    background-color: #e6f6f5 !important; /* Teal tint10 */
-    border-left: 6px solid #00A39C !important; /* Teal primary */
+  background-color: #e6f6f5 !important;
+  border-left: 6px solid #00A39C !important;
 }
 
 .callout-tip .callout-header {
-    background-color: #80D1CE !important; /* Teal tint50 */
-    color: black !important; /* Text color for contrast */
+  background-color: #80D1CE !important;
+  color: black !important;
 }
 
-/* Warning Callout (Saffron) */
 .callout-warning {
-    background-color: #fef8eb !important; /* Saffron tint10 */
-    border-left: 6px solid #F1B434 !important; /* Saffron primary */
+  background-color: #fef8eb !important;
+  border-left: 6px solid #F1B434 !important;
 }
 
 .callout-warning .callout-header {
-    background-color: #F8DA9A !important; /* Saffron tint50 */
-    color: black !important; /* Text color for contrast */
+  background-color: #F8DA9A !important;
+  color: black !important;
 }
 
-/* Caution Callout (Pumpkin) */
 .callout-caution {
-    background-color: #fef0e6 !important; /* Pumpkin tint10 */
-    border-left: 6px solid #F56B00 !important; /* Pumpkin primary */
+  background-color: #fef0e6 !important;
+  border-left: 6px solid #F56B00 !important;
 }
 
 .callout-caution .callout-header {
-    background-color: #FAB580 !important; /* Pumpkin tint50 */
-    color: black !important; /* Text color for contrast */
+  background-color: #FAB580 !important;
+  color: black !important;
 }
 
-/* Important/Danger Callout (Red) */
 .callout-important {
-    background-color: #fce6e6 !important; /* Red tint10 */
-    border-left: 6px solid #d32f2f !important; /* Red primary */
+  background-color: #fce6e6 !important;
+  border-left: 6px solid #d32f2f !important;
 }
 
 .callout-important .callout-header {
-    background-color: #ff5050 !important; /* Red tint50 */
-    color: black !important; /* Text color for contrast */
+  background-color: #ff5050 !important;
+  color: black !important;
 }
 
-/* Wrap the actual content in a bordered box */
+/* Margin comments */
 .column-margin > * {
   border: 2px solid #1F3B73;
   padding: 1em;
@@ -111,7 +199,6 @@ body {
   position: relative;
 }
 
-/* Add a header using a pseudo-element */
 .column-margin > *::before {
   content: "Comments";
   display: block;
@@ -123,7 +210,7 @@ body {
   text-align: center;
 }
 
-/* Add a border around the entire tabset content */
+/* Tabset border */
 .panel-tabset {
   border: 1px solid #ccc;
   border-radius: 8px;

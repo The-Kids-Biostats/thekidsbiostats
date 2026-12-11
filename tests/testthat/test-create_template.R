@@ -35,3 +35,30 @@ test_that("skips creation if file already exists", {
   )
   expect_null(res)
 })
+
+test_that("writes stage and template partials exist", {
+  tmp <- tempfile("reports")
+  dir.create(tmp)
+
+  qmd <- create_template(file_name = "test", directory = tmp, stage = "Interim Analysis",
+                         open_file = FALSE)
+  expect_true(any(readLines(qmd) == 'stage: "Interim Analysis"'))
+
+  tpl <- system.file("quarto_templates", "template_html.qmd", package = "thekidsbiostats")
+  partials <- sub('^\\s*- "(.*)"\\s*$', "\\1",
+                  grep('^\\s*- "_extensions/html/', readLines(tpl, warn = FALSE), value = TRUE))
+  ext_dir <- system.file("ext_qmd", package = "thekidsbiostats")
+  expect_equal(file.exists(file.path(ext_dir, partials)), rep(TRUE, length(partials)))
+})
+
+test_that("writes author and affiliation to the report header", {
+  tmp <- tempfile("reports")
+  dir.create(tmp)
+
+  qmd <- create_template(file_name = "test", directory = tmp, author = "Test Author",
+                         affiliation = "Test Aff, WA", open_file = FALSE)
+  lines <- readLines(qmd)
+
+  expect_contains(lines, '  - name: "Test Author"')
+  expect_contains(lines, '      - name: "Test Aff, WA"')
+})

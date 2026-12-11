@@ -7,6 +7,7 @@
 #' @param subtitle The report Subtitle
 #' @param author The name of the author
 #' @param affiliation The affiliation of the author
+#' @param stage The stage of the project lifecycle
 #' @param include_reproducibility Boolean controlling whether the Reproducibility Information Section is included.
 #' @param echo Boolean controlling whether code is shown in the rendered report.
 #' @param code_fold Boolean controlling whether shown code is folded by default.
@@ -14,7 +15,7 @@
 #' @return Modified lines to write out to new qmd file
 #' @noRd
 update_qmd_template <- function(lines, title = NULL, subtitle = NULL,
-                                author = NULL, affiliation = NULL,
+                                author = NULL, affiliation = NULL, stage = NULL,
                                 include_reproducibility = TRUE,
                                 echo = FALSE, code_fold = TRUE, code_tools = TRUE) {
 
@@ -30,16 +31,21 @@ update_qmd_template <- function(lines, title = NULL, subtitle = NULL,
 
   # Author name (usually inside 'author:\n  - name: "J Smith"')
   if (!is.null(author)) {
-    lines <- sub('^(\\s*)name:.*$', paste0('\\1name: "', author, '"'), lines)
+    lines <- sub('^(\\s*(- )?)name:.*$', paste0('\\1name: "', author, '"'), lines)
   }
 
   # Affiliation (multi-line block)
   if (!is.null(affiliation)) {
-    aff_index <- grep("^\\s*affiliation:", lines)
+    aff_index <- grep("^\\s*affiliations:\\s*$", lines)
 
     if (length(aff_index) == 1 && aff_index + 1 <= length(lines)) {
-      lines[aff_index + 1] <- paste0('  - "', affiliation, '"')
+      lines[aff_index + 1] <- sub("name:.*$", paste0('name: "', affiliation, '"'), lines[aff_index + 1])
     }
+  }
+
+  # Stage
+  if (!is.null(stage)) {
+    lines <- sub('^stage:.*$', paste0('stage: "', stage, '"'), lines)
   }
 
   # Code chunk options (YAML keys; chunk-level '#|' options are left alone)
@@ -72,6 +78,7 @@ update_qmd_template <- function(lines, title = NULL, subtitle = NULL,
 #' @param subtitle The report Subtitle
 #' @param author The name of the author
 #' @param affiliation The affiliation of the author
+#' @param stage The stage of project lifecycle
 #' @param include_reproducibility Boolean controlling whether the Reproducibility Information Section is included.
 #' @param show_code Boolean controlling whether the analysis code chunk is shown. When FALSE the chunk is removed.
 #' @param code_fold Boolean controlling whether shown code is collapsed. When FALSE the code is expanded.
