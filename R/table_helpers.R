@@ -165,6 +165,7 @@ table_coerce <- function(x, date_fix) {
       date_format(date_fix = date_fix) %>%
       gtsummary::as_flex_table()
   } else if(any(class(x) %in% c("tinytable"))){
+    rlang::check_installed(c("tinytable", "rvest"), reason = "to convert tinytable objects.")
     table_out <- x %>%
       tinytable::save_tt("html") %>%
       rvest::read_html() %>%
@@ -178,6 +179,7 @@ table_coerce <- function(x, date_fix) {
       date_format(date_fix = date_fix) %>%
       flextable::flextable()
   } else if (any(class(x) %in% c("knitr_kable"))){
+    rlang::check_installed("rvest", reason = "to convert knitr_kable objects.")
     if (length(as.character(x)) > 1){
       stop("Please ensure `format='html'` is specified inside `kable()` call to proceed.")
     } else {

@@ -14,7 +14,7 @@ thekids_showpalette <- function() {
       Category = factor(.data$Category, levels = c("primary", "tint50", "tint10")),
       Color = factor(.data$Color, levels = rev(names(thekidsbiostats::thekids_palettes$primary))) # Maintain row order
     ) %>%
-    ggplot2::ggplot(aes(x = .data$Category, y = .data$Color, fill = .data$Hex)) +
+    ggplot2::ggplot(ggplot2::aes(x = .data$Category, y = .data$Color, fill = .data$Hex)) +
     ggplot2::geom_tile(width = 0.45, height = 0.9) +  # Reduce width more than height to increase horizontal spacing
     ggplot2::labs(x = NULL, y = NULL, title = "The Kids Palette") +
     thekids_theme(base_size = 14) +

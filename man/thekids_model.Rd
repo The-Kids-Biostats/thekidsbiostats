@@ -17,13 +17,13 @@ thekids_model(data, y, x, formula = "", model = "linear", ...)
 If not provided, the formula will be auto-generated as \code{y ~ x}.}
 
 \item{model}{Character string specifying the type of model to fit.
-Currently supported are \code{"linear"}, \code{"negbin"}, or \code{"quantile"}.}
+Currently the only supported value is \code{"linear"}.}
 
 \item{...}{Additional arguments passed to the underlying modeling functions.}
 }
 \value{
 Model output relating to the appropriate modeling function
-(e.g., \code{\link[stats]{lm}}, \code{\link[MASS]{glm.nb}}, or \code{\link[quantreg]{rq}}).
+(e.g., \code{\link[stats]{lm}}).
 This is the same object returned by \code{\link{thekids_model_output}} if the latter is
 called directly.
 }
@@ -31,8 +31,7 @@ called directly.
 This function fits a statistical model to the given dataset using a specified formula
 based on the dependent (\code{y}) and independent (\code{x} and \code{formula}) variables.
 After fitting, the model is passed to a dedicated output handler (\code{thekids_model_output})
-for further processing or customization. Supported model types include linear regression,
-negative binomial regression, and quantile regression.
+for further processing or customization. The only supported model type is linear regression.
 }
 \details{
 This function validates the specified model type and constructs a formula based
@@ -53,13 +52,6 @@ thekids_model(mtcars, y = "mpg", x = "wt", model = "linear")
 # Example 2: Linear model with factor
 \dontrun{
 thekids_model(mtcars \%>\% mutate(cyl = as.factor(cyl)), y = "mpg", x = "cyl", model = "linear")
-}
-
-# Example 3: Quantile regression
-\dontrun{
-library(quantreg)
-data(engel)
-thekids_model(engel, y = "foodexp", x = "income", model = "quantile", tau = 0.5)
 }
 
 }

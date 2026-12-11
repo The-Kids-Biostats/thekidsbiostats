@@ -50,6 +50,7 @@ test_that("thekids_table converts knitr_kable HTML table to flextable", {
 })
 
 test_that("thekids_table converts knitr_kable HTML table to flextable when kableExtra is used", {
+  skip_if_not_installed("kableExtra")
   # Create a valid kable HTML object
   kbl <- kableExtra::kable_styling(knitr::kable(data.frame(A = 1:3, B = letters[1:3]), format = "html"))
   expect_s3_class(kbl, "knitr_kable")

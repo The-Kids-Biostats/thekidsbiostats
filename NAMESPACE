@@ -40,6 +40,7 @@ export(variable_labels)
 export(yesno_vars)
 import(flextable)
 import(fs)
+import(ggfortify)
 import(glue)
 import(patchwork)
 import(rstudioapi)
@@ -48,4 +49,7 @@ import(shinyFiles)
 import(tidyverse)
 import(utils)
 importFrom(magrittr,"%>%")
-importFrom(rlang,.data)
+importFrom(rlang,
+  "%||%",
+  .data
+)

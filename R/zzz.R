@@ -1,3 +1,6 @@
+#' @importFrom rlang %||%
+NULL
+
 .onLoad <- function(libname, pkgname) {
   # Vector of packages to attach
   pkgs <- c("tidyverse", "gtsummary", "flextable")
