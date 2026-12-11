@@ -9,19 +9,21 @@ NULL # place-holder for naming the documentation 'scale_thekids' topic
 #' @param reverse A boolean indicating whether the palette should be reversed.
 #' @param begin A numeric value between 0 and 1 at which the colour palette should begin.
 #' @param end A numeric value between 0 and 1 at which the colour palette should end.
-#' @param na.value A colour to use for missing values (Default='coolgrey_50').
+#' @param na.value A named colour, hex code or one of the colours from The Kids palette, see \link{thekids_colours} for available colour names. (default: coolgrey_50)
 #' @param ... Additional arguments passed to \code{discrete_scale()} and
 #'            \code{scale_colour_gradientn()}/\code{scale_fill_gradientn()}, used respectively when discrete is TRUE or FALSE
 #'
 #' @rdname scale_thekids
 #' @export
 scale_fill_thekids <- function(palette = "primary",
-                               discrete = TRUE, 
+                               discrete = TRUE,
                                reverse = FALSE,
-                               begin=0, 
+                               begin=0,
                                end=1,
-                               na.value = thekids_colours$coolgrey_50,
+                               na.value = "coolgrey_50",
                                ...) {
+
+  na.value <- colour_to_hex(na.value)
 
   pal_func <- thekids_pal(palette, discrete, reverse)
 
@@ -41,12 +43,14 @@ scale_fill_thekids <- function(palette = "primary",
 #' @rdname scale_thekids
 #' @export
 scale_colour_thekids <- function(palette = "primary",
-                                discrete = TRUE, 
+                                discrete = TRUE,
                                 reverse = FALSE,
-                                begin=0, 
+                                begin=0,
                                 end=1,
-                                na.value = thekids_colours$coolgrey_50,
+                                na.value = "coolgrey_50",
                                 ...) {
+
+  na.value <- colour_to_hex(na.value)
 
   pal_func <- thekids_pal(palette, discrete, reverse)
 
