@@ -1,5 +1,10 @@
 <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 
+# thekidsbiostats 1.10.3
+
+- Added tinytable functionality to thekids_table()
+- Improved padding consistency and altered default padding values in thekids_table()
+
 # thekidsbiostats 1.10.2
 
 - Fixed header code tools font colours.
