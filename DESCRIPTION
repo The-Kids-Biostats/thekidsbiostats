@@ -20,7 +20,7 @@ Depends:
 Imports:
     dplyr (>= 1.1.0),
     extrafont (>= 0.1),
-    flextable (>= 0.9),
+    flextable (>= 0.9.5),
     fs (>= 1.6),
     ggfortify,
     ggplot2 (>= 3.4.0),
