@@ -1,6 +1,6 @@
 Package: thekidsbiostats
 Title: Toolkit of Analysis, Reporting and Utility Helpers for Biostatistics at The Kids
-Version: 1.10.3
+Version: 1.11.0
 Authors@R: c(person("Matt", "Cooper", email = "Matt.Cooper@thekids.org.au", role = c("aut", "cre")),
              person("Wesley", "Billingham", email = "Wesley.Billingham@thekids.org.au", role = c("aut")),
              person("Robin", "van de Meeberg", email = "Robin.vandeMeeberg@thekids.org.au", role = c("aut")),
