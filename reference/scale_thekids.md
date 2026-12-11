@@ -12,7 +12,7 @@ scale_fill_thekids(
   reverse = FALSE,
   begin = 0,
   end = 1,
-  na.value = thekids_colours$coolgrey_50,
+  na.value = "coolgrey_50",
   ...
 )
 
@@ -22,7 +22,7 @@ scale_colour_thekids(
   reverse = FALSE,
   begin = 0,
   end = 1,
-  na.value = thekids_colours$coolgrey_50,
+  na.value = "coolgrey_50",
   ...
 )
 
@@ -32,7 +32,7 @@ scale_color_thekids(
   reverse = FALSE,
   begin = 0,
   end = 1,
-  na.value = thekids_colours$coolgrey_50,
+  na.value = "coolgrey_50",
   ...
 )
 ```
@@ -63,7 +63,10 @@ scale_color_thekids(
 
 - na.value:
 
-  A colour to use for missing values (Default='coolgrey_50').
+  A named colour, hex code or one of the colours from The Kids palette,
+  see
+  [thekids_colours](https://the-kids-biostats.github.io/thekidsbiostats/reference/thekids_colours.md)
+  for available colour names. (default: coolgrey_50)
 
 - ...:
 
