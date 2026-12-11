@@ -39,17 +39,18 @@ here:
 - [https://fonts.google.com/specimen/Barlow](https://fonts.google.com/specimen/Barlow)
 - [https://fonts.google.com/specimen/Barlow+Semi+Condensed](https://fonts.google.com/specimen/Barlow+Semi+Condensed)
 
-If the “Barlow” font is not installed by default on your machine, it must first
-be downloaded, installed, and then registered so R can recognise it.
-To register the font in R, simply run:
+Or by running:
 
-    extrafont::font_import()
+    thekidsbiostats::install_barlow()
+
+This downloads Barlow from Google Fonts once and stores it on your
+computer, so you only need to do it once per machine. You can check
+whether it is available with `thekidsbiostats::barlow_available()`.
 
 - `thekids_table()` requires the font to be installed at a system level,
   else a default font family will be applied (sans).
-- `theme_thekids()` can either call the font from the system (after
-  registration), else a fall-back to install the font (using a Google
-  API) will be called.
+- `theme_thekids()` and Quarto reports use the installed font. If it is
+  missing, they will download it once automatically.
 
 ## Accessing vignettes
 

@@ -128,13 +128,19 @@ thekids_theme <- function(base_size = 11,
   base_family <- base_family %||% default_font
 
   # Ensure the font is available before applying it
-  if (!(base_family %in% sysfonts::font_families())) {
-    tryCatch({
+  if (base_family == default_font) {
+    # Barlow: use the local install, downloading once if missing
+    loaded <- barlow_sysfont()
+  } else if (base_family %in% sysfonts::font_families()) {
+    loaded <- TRUE
+  } else {
+    loaded <- tryCatch({
       sysfonts::font_add_google(base_family, base_family)
-    }, error = function(e) {
-      warning("Could not load Google Font: ", base_family, ". Defaulting to: ", default_font)
-      base_family <- default_font
-    })
+      TRUE
+    }, error = function(e) FALSE)
+  }
+  if (!isTRUE(loaded)) {
+    warning("Could not load Google Font: ", base_family, ". Defaulting to: ", default_font)
   }
 
   # Ensure showtext is active ONLY when a custom font is specified
@@ -175,9 +181,9 @@ thekids_theme <- function(base_size = 11,
         margin = ggplot2::margin(l=8, r=4, t=8, b=8)
       ),
       strip.background = ggplot2::element_rect(fill = strip.background, colour = "grey75", linewidth = 1),
-      legend.title = element_text(size = base_size * 0.9, face = "bold"),
-      legend.text  = element_text(size = base_size * 0.8),
-      legend.key.size = unit(base_size * 0.05, "cm"),
+      legend.title = ggplot2::element_text(size = base_size * 0.9, face = "bold"),
+      legend.text  = ggplot2::element_text(size = base_size * 0.8),
+      legend.key.size = ggplot2::unit(base_size * 0.05, "cm"),
       plot.background = ggplot2::element_rect(fill = "white", colour = "white"),
       plot.margin = ggplot2::margin(t = 10, r = 15, b = 10, l = 10),
       panel.spacing = ggplot2::unit(1, "lines")

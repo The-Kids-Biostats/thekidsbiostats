@@ -11,6 +11,7 @@ create_project(
   ext_name = "html",
   create_report = FALSE,
   create_rproj = TRUE,
+  init_git = FALSE,
   open_project = TRUE,
   ...
 )
@@ -27,6 +28,8 @@ create_project(
 \item{create_report}{Whether to create a report using \code{create_template()}.}
 
 \item{create_rproj}{Whether to include a .Rproj file.}
+
+\item{init_git}{Whether to run \verb{git init} in the project folder and write a \code{.gitignore} suited to the current IDE.}
 
 \item{open_project}{Whether to open the new project in a new session. In RStudio the .Rproj file is opened; in Positron the project folder is opened.}
 

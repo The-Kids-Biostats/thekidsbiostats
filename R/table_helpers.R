@@ -75,9 +75,9 @@ table_theme <- function(x,
 #' @noRd
 table_zebra <- function(x, colour, highlight_colour, background_colour) {
   table_theme(x,
-              header_bg = c("odd" = colour, 
+              header_bg = c("odd" = colour,
                             "even" = "transparent"),
-              footer_bg = c("odd" = "transparent", 
+              footer_bg = c("odd" = "transparent",
                             "even" = "transparent"),
               body_bg   = c("even" = highlight_colour,
                             "odd" = background_colour))
@@ -118,11 +118,11 @@ table_highlight <- function(x, colour, highlight, highlight_colour, background_c
   }
 
   table_theme(x,
-              header_bg = c("odd" = colour, 
+              header_bg = c("odd" = colour,
                             "even" = "transparent"),
-              footer_bg = c("odd" = "transparent", 
+              footer_bg = c("odd" = "transparent",
                             "even" = "transparent"),
-              body_bg   = c("highlight" = highlight_colour, 
+              body_bg   = c("highlight" = highlight_colour,
                             "other" = background_colour),
               highlight = highlight)
 }
@@ -140,18 +140,18 @@ table_highlight <- function(x, colour, highlight, highlight_colour, background_c
 #' @noRd
 table_non_zebra <- function(x, colour, background_colour) {
   table_theme(x,
-              header_bg = c("odd" = colour, 
+              header_bg = c("odd" = colour,
                             "even" = "transparent"),
-              footer_bg = c("odd" = "transparent", 
+              footer_bg = c("odd" = "transparent",
                             "even" = "transparent"),
-              body_bg   = c("odd" = background_colour, 
+              body_bg   = c("odd" = background_colour,
                             "even" = background_colour))
 }
 
 
 #' Coerce various table types to a flextable
 #'
-#' Converts gtsummary, gt_tbl, or data.frame objects into a flextable.
+#' Converts gtsummary, gt_tbl, tinytable, knitr kable, or data.frame objects into a flextable.
 #'
 #' @param x A table-like object
 #'
@@ -164,12 +164,22 @@ table_coerce <- function(x, date_fix) {
     table_out <- x %>%
       date_format(date_fix = date_fix) %>%
       gtsummary::as_flex_table()
+  } else if(any(class(x) %in% c("tinytable"))){
+    rlang::check_installed(c("tinytable", "rvest"), reason = "to convert tinytable objects.")
+    table_out <- x %>%
+      tinytable::save_tt("html") %>%
+      rvest::read_html() %>%
+      rvest::html_element("table") %>%
+      rvest::html_table() %>%
+      date_format(date_fix = date_fix) %>%
+      flextable::flextable()
   } else if(any(class(x) %in% c("gt_tbl"))){
     table_out <- x %>%
       data.frame %>%
       date_format(date_fix = date_fix) %>%
       flextable::flextable()
   } else if (any(class(x) %in% c("knitr_kable"))){
+    rlang::check_installed("rvest", reason = "to convert knitr_kable objects.")
     if (length(as.character(x)) > 1){
       stop("Please ensure `format='html'` is specified inside `kable()` call to proceed.")
     } else {
@@ -307,7 +317,7 @@ check_font_family <- function(font_family, fallback_family) {
 #' @return An rgb hex code
 #' @noRd
 colour_to_hex <- function(colour) {
-  
+
   if (is.null(colour)) colour <- 'transparent'
   colour <- as.character(colour)
 
@@ -318,26 +328,26 @@ colour_to_hex <- function(colour) {
   tryCatch({
     rgb_matrix <- grDevices::col2rgb(colour)  # returns 3 x n matrix
     hex_code <- grDevices::rgb(
-      rgb_matrix[1, ], 
-      rgb_matrix[2, ], 
-      rgb_matrix[3, ], 
+      rgb_matrix[1, ],
+      rgb_matrix[2, ],
+      rgb_matrix[3, ],
       maxColorValue = 255
     )
   }, error = function(e) {
     stop(
-      sprintf("Invalid colour value: '%s'.\nPlease provide a valid colour name, hex code or choose from the following:\n %s", 
-      colour, paste(shQuote(tolower(names(thekidsbiostats::thekids_palettes$primary))), collapse = ", ")),
+      sprintf("Invalid colour value: '%s'.\nPlease provide a valid colour name, hex code or choose from the following:\n %s",
+              colour, paste(shQuote(tolower(names(thekidsbiostats::thekids_palettes$primary))), collapse = ", ")),
       call. = FALSE
     )
   })
-  
+
   return(hex_code)
 }
 
 
 #' Determines if text colour should be light or dark.
 #'
-#' Based on the relative luminance of the background colour, returns either 
+#' Based on the relative luminance of the background colour, returns either
 #' white or black as the most appropriate text colour.
 #'
 #' @param bg Character or Hex code representing the background colour
@@ -348,4 +358,133 @@ get_text_colour <- function(bg) {
   rgb <- grDevices::col2rgb(bg)
   brightness <- (rgb[1, ] * 299 + rgb[2, ] * 587 + rgb[3, ] * 114) / 1000
   unname(ifelse(brightness > 128, "#000000", "#FFFFFF"))
+}
+
+#' Resolve padding into its four sides
+#'
+#' `padding` follows CSS shorthand: 1 value = all sides; 2 = vertical,
+#' horizontal; 3 = top, horizontal, bottom; 4 = top, right, bottom, left.
+#' A side-specific value overrides that side of `padding`. It is an error only
+#' when the user supplied a multi-value `padding` themselves; a multi-value
+#' default can be overridden one side at a time.
+#'
+#' @param padding Numeric vector of length 1 to 4
+#' @param top,right,bottom,left Optional single values for one side
+#' @param supplied Whether the user supplied `padding` (rather than the default)
+#'
+#' @return A named list: top, right, bottom, left
+#' @noRd
+resolve_padding <- function(padding, top = NULL, right = NULL,
+                            bottom = NULL, left = NULL, supplied = TRUE) {
+  if (!is.numeric(padding) || !length(padding) %in% 1:4 ||
+      anyNA(padding) || any(padding < 0)) {
+    stop("`padding` must be 1 to 4 non-negative numbers ",
+         "(top, right, bottom, left).", call. = FALSE)
+  }
+
+  # Which supplied value each side takes, by number of values (CSS rules)
+  idx <- switch(length(padding),
+                c(1, 1, 1, 1),
+                c(1, 2, 1, 2),
+                c(1, 2, 3, 2),
+                c(1, 2, 3, 4))
+  sides <- as.list(padding[idx])
+  names(sides) <- c("top", "right", "bottom", "left")
+
+  overrides <- Filter(Negate(is.null),
+                      list(top = top, right = right, bottom = bottom, left = left))
+
+  if (supplied && length(overrides) > 0 && length(padding) > 1) {
+    stop("`padding` has ", length(padding), " values, so it already sets every side. ",
+         "Remove ", paste0("`padding_", names(overrides), "`", collapse = ", "),
+         " or give `padding` a single value.", call. = FALSE)
+  }
+
+  for (side in names(overrides)) {
+    v <- overrides[[side]]
+    if (!is.numeric(v) || length(v) != 1 || is.na(v) || v < 0) {
+      stop("`padding_", side, "` must be a single non-negative number.",
+           call. = FALSE)
+    }
+    sides[[side]] <- v
+  }
+
+  sides
+}
+
+
+#' Resolve header padding into top and bottom
+#'
+#' @param padding_header Numeric vector: one value for top and bottom, or
+#'   `c(top, bottom)`
+#'
+#' @return A named list: top, bottom
+#' @noRd
+resolve_header_padding <- function(padding_header) {
+  if (!is.numeric(padding_header) || !length(padding_header) %in% 1:2 ||
+      anyNA(padding_header) || any(padding_header < 0)) {
+    stop("`padding_header` must be 1 or 2 non-negative numbers (top, bottom).",
+         call. = FALSE)
+  }
+  list(top = padding_header[1], bottom = padding_header[length(padding_header)])
+}
+
+
+#' Apply cell padding after coercion
+#'
+#' Left padding is added to each cell's existing value, so indentation created
+#' during coercion (e.g. gtsummary level rows) is kept. Right, top and bottom
+#' padding carry no structure, so they are set on every cell. If `header` is
+#' given, its top and bottom then replace those of the header rows.
+#'
+#' @param ft A flextable
+#' @param pads Named list from resolve_padding()
+#' @param header Optional named list from resolve_header_padding()
+#'
+#' @return A flextable
+#' @noRd
+apply_padding <- function(ft, pads, header = NULL) {
+  ft <- flextable::padding(ft,
+                           padding.top    = pads$top,
+                           padding.right  = pads$right,
+                           padding.bottom = pads$bottom,
+                           part = "all")
+  if (!is.null(header)) {
+    ft <- flextable::padding(ft,
+                             padding.top    = header$top,
+                             padding.bottom = header$bottom,
+                             part = "header")
+  }
+  shift_padding_left(ft, pads$left)
+}
+
+
+#' Add a constant to the left padding of every cell
+#'
+#' Shifts all cells by the same amount, so any relative indentation already
+#' in the table (e.g. gtsummary level rows) is preserved.
+#'
+#' @param ft A flextable
+#' @param shift Amount (pt) to add to each cell's left padding
+#'
+#' @return A flextable
+#' @noRd
+shift_padding_left <- function(ft, shift) {
+  if (is.null(shift) || shift == 0) return(ft)
+
+  pars <- flextable::information_data_paragraph(ft)
+  groups <- unique(pars[, c(".part", ".col_id", "padding.left")])
+
+  for (k in seq_len(nrow(groups))) {
+    g <- groups[k, ]
+    rows <- pars$.row_id[pars$.part == g$.part &
+                         pars$.col_id == g$.col_id &
+                         pars$padding.left == g$padding.left]
+    ft <- flextable::padding(ft,
+                             i = rows,
+                             j = as.character(g$.col_id),
+                             padding.left = g$padding.left + shift,
+                             part = as.character(g$.part))
+  }
+  ft
 }
