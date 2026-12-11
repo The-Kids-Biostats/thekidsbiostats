@@ -40,17 +40,20 @@ Alternatively, the package can be installed via `remotes`:
 
 ## Registering fonts
 
-Because the “Barlow” font is utilised by default on many machines, this
-font must be downloaded, installed, and then registered so R can
-recognise it. To register the font in R, simply run:
+Because the “Barlow” font is utilised by default on many machines, it
+needs to be installed once. When the package loads, it checks for
+Barlow and, if it is missing, shows a reminder. To install it, run:
 
-    extrafont::font_import()
+    thekidsbiostats::install_barlow()
+
+This downloads Barlow from Google Fonts once and stores it on your
+computer, so you only need to do it once per machine. You can check
+whether it is available with `thekidsbiostats::barlow_available()`.
 
 - `thekids_table()` requires the font to be installed at a system level,
   else a default font family will be applied (sans).
-- `theme_thekids()` can either call the font from the system (after
-  registration), else a fall-back to install the font (using a Google
-  API) will be called.
+- `theme_thekids()` and Quarto reports use the installed font. If it is
+  missing, they will download it once automatically.
 
 ## Accessing vignettes
 
