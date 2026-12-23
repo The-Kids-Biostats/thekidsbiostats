@@ -366,7 +366,9 @@ get_text_colour <- function(bg) {
 #' when the user supplied a multi-value `padding` themselves; a multi-value
 #' default can be overridden one side at a time.
 #'
-#' @param padding Numeric vector of length 1 to 4
+#' @param padding Numeric vector of length 1 to 4, or a list of such values. An unnamed
+#'   list is read in CSS order. A named list must name top, right, bottom and left,
+#'   in any order.
 #' @param top,right,bottom,left Optional single values for one side
 #' @param supplied Whether the user supplied `padding` (rather than the default)
 #'
@@ -374,6 +376,17 @@ get_text_colour <- function(bg) {
 #' @noRd
 resolve_padding <- function(padding, top = NULL, right = NULL,
                             bottom = NULL, left = NULL, supplied = TRUE) {
+  if (is.list(padding)) {
+    if (!is.null(names(padding)) && any(nzchar(names(padding)))) {
+      sides <- c("top", "right", "bottom", "left")
+      if (length(padding) != 4 || !setequal(names(padding), sides)) {
+        stop("A named `padding` list must have exactly the names top, right, bottom and left.",
+             call. = FALSE)
+      }
+      padding <- padding[sides]
+    }
+    padding <- unlist(padding, use.names = FALSE)
+  }
   if (!is.numeric(padding) || !length(padding) %in% 1:4 ||
       anyNA(padding) || any(padding < 0)) {
     stop("`padding` must be 1 to 4 non-negative numbers ",
